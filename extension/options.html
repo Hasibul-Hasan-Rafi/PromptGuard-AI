@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptGuard AI — Extension Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="pg-options-layout">
+    <!-- Header -->
+    <header class="pg-options-header">
+      <div class="pg-header-brand">
+        <img src="icons/icon48.png" alt="PromptGuard" class="pg-header-logo" width="36" height="36">
+        <div>
+          <h1 class="pg-header-title">PromptGuard AI Extension Settings</h1>
+          <p class="pg-header-sub">Configure real-time prompt injection detection endpoints and security policies.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings Form -->
+    <main class="pg-options-main">
+      <!-- Status Notice Banner -->
+      <div id="noticeBanner" class="pg-notice pg-notice-hidden">
+        <span id="noticeIcon" class="pg-notice-icon">✓</span>
+        <span id="noticeText" class="pg-notice-text">Settings saved successfully.</span>
+      </div>
+
+      <!-- Connection Card -->
+      <section class="pg-card">
+        <h2 class="pg-card-title">Backend Connection</h2>
+        <p class="pg-card-desc">Specify the local or remote PromptGuard-AI programmatic API endpoint.</p>
+
+        <div class="pg-form-group">
+          <label for="endpointInput" class="pg-form-label">Server URL / API Scan Endpoint</label>
+          <input
+            type="url"
+            id="endpointInput"
+            class="pg-input"
+            placeholder="http://127.0.0.1:8000"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <span class="pg-input-hint">Default local server is <code>http://127.0.0.1:8000</code> (accepts base URL or full <code>/api/v1/scan</code> path).</span>
+        </div>
+
+        <div class="pg-form-group">
+          <label for="apiKeyInput" class="pg-form-label">Developer API Key</label>
+          <div class="pg-input-wrapper">
+            <input
+              type="password"
+              id="apiKeyInput"
+              class="pg-input"
+              placeholder="pg_live_... (Optional on localhost — auto-fallback enabled)"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" id="toggleKeyVisibilityBtn" class="pg-input-action-btn" title="Toggle visibility">👁️</button>
+          </div>
+          <span class="pg-input-hint">Optional on localhost — auto-fallback enabled for Download Shield. Generate a key in the <a id="devPortalLink" href="http://127.0.0.1:8000/dashboard/developer" target="_blank" rel="noopener">PromptGuard Developer Portal</a> for remote servers or Prompt Guard scanning.</span>
+        </div>
+
+        <div class="pg-form-actions">
+          <button type="button" id="testConnectionBtn" class="pg-btn pg-btn-secondary">Test Connection</button>
+          <span id="testConnectionStatus" class="pg-test-status"></span>
+        </div>
+      </section>
+
+      <!-- Real-Time Universal Download File Shield Card -->
+      <section class="pg-card">
+        <h2 class="pg-card-title">Real-Time Universal Download File Shield</h2>
+        <p class="pg-card-desc">Automatically intercepts downloaded files (PDF, Office, ZIP, Code, Binaries) using the full 5-layer File Scanner engine.</p>
+
+        <label class="pg-radio-label">
+          <input type="checkbox" id="downloadGuardToggle" class="pg-typing-checkbox" checked>
+          <div class="pg-radio-text">
+            <span class="pg-radio-title">Enable Real-Time Download Guard (Recommended)</span>
+            <span class="pg-radio-desc">Automatically scans every completed browser download and deletes malicious files before you open them.</span>
+          </div>
+        </label>
+
+        <div class="pg-radio-group">
+          <label class="pg-radio-label">
+            <input type="radio" name="downloadPolicyMode" value="strict" id="dlPolicyStrict" checked>
+            <div class="pg-radio-text">
+              <span class="pg-radio-title">Strict (Block &amp; Delete Threats — Default)</span>
+              <span class="pg-radio-desc">Automatically deletes and removes files from your download shelf if risk score &ge; 50% or active threats are found.</span>
+            </div>
+          </label>
+
+          <label class="pg-radio-label">
+            <input type="radio" name="downloadPolicyMode" value="sanitize" id="dlPolicySanitize">
+            <div class="pg-radio-text">
+              <span class="pg-radio-title">Sanitize Policy</span>
+              <span class="pg-radio-desc">Blocks critical malware, macros, and phishing droppers while preparing sanitized safe text for document prompt injections.</span>
+            </div>
+          </label>
+
+          <label class="pg-radio-label">
+            <input type="radio" name="downloadPolicyMode" value="monitor" id="dlPolicyMonitor">
+            <div class="pg-radio-text">
+              <span class="pg-radio-title">Monitor Only (Audit Log)</span>
+              <span class="pg-radio-desc">Inspects and logs all threat telemetry into the forensic console without deleting downloaded files.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Enforcement Policy Card -->
+      <section class="pg-card">
+        <h2 class="pg-card-title">Security & Failure Policy</h2>
+        <p class="pg-card-desc">Configure behavior when the backend is unreachable or when threats are intercepted.</p>
+
+        <div class="pg-radio-group">
+          <label class="pg-radio-label">
+            <input type="radio" name="guardMode" value="warn" id="modeWarn" checked>
+            <div class="pg-radio-text">
+              <span class="pg-radio-title">Warn Mode (Monitor & Pass-Through — Default)</span>
+              <span class="pg-radio-desc">Displays a warning banner when the backend is unreachable or unconfigured, but permits the prompt submission to proceed without interruption.</span>
+            </div>
+          </label>
+
+          <label class="pg-radio-label">
+            <input type="radio" name="guardMode" value="strict" id="modeStrict">
+            <div class="pg-radio-text">
+              <span class="pg-radio-title">Strict Mode (Fail-Closed — Opt-In)</span>
+              <span class="pg-radio-desc">Automatically blocks prompts if the PromptGuard backend is unreachable, if the API key is invalid, or if an attack is detected. Recommended for strict enterprise environments.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Typing Analysis Card -->
+      <section class="pg-card">
+        <h2 class="pg-card-title">Real-Time Typing Analysis</h2>
+        <p class="pg-card-desc">Optionally scan draft prompts while typing with debouncing.</p>
+        <label class="pg-radio-label">
+          <input type="checkbox" id="typingScanToggle" class="pg-typing-checkbox">
+          <div class="pg-radio-text">
+            <span class="pg-radio-title">Enable Debounced Typing Scan (≥ 800ms)</span>
+            <span class="pg-radio-desc">Scans prompt drafts after at least 10 characters and 800ms of inactivity. Automatically cancels superseded in-flight requests using AbortController and never disrupts the host editor.</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- Maintenance Card -->
+      <section class="pg-card">
+        <h2 class="pg-card-title">Session Maintenance</h2>
+        <p class="pg-card-desc">Reset session counters or purge detection history.</p>
+        <div class="pg-card-buttons">
+          <button type="button" id="resetCountersBtn" class="pg-btn pg-btn-secondary">Reset Counters</button>
+          <button type="button" id="purgeHistoryBtn" class="pg-btn pg-btn-secondary">Clear Prompt History</button>
+          <button type="button" id="purgeDownloadHistoryBtn" class="pg-btn pg-btn-secondary">Clear Download Scans</button>
+        </div>
+      </section>
+
+      <!-- Bottom Save Action & Privacy Link -->
+      <div class="pg-save-bar">
+        <a href="PRIVACY.md" target="_blank" rel="noopener" class="pg-input-hint pg-privacy-link">🔒 Privacy Notice &amp; Zero-Tracking Guarantee</a>
+        <button type="button" id="saveSettingsBtn" class="pg-btn pg-btn-primary">Save Changes</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

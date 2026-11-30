@@ -1,0 +1,605 @@
+<USER_REQUEST>
+# PROMPTGUARD-AI — MASTER-LEVEL DEFENSE CENTER UI/UX & LIVE DEFENSE VISUALIZATION UPGRADE
+
+**Repository:** `F:\PromptGuard-AI`  
+**Project:** PromptGuard-AI — AI-Powered Prompt Injection Detection, Defense, and Analysis in LLMs
+
+**MISSION:** Transform the existing Defense Center into a premium, enterprise-grade, master-level AI Security Defense Operations Center.
+
+This is a major professional UI/UX and visualization upgrade with real backend integration.
+
+The result should feel like a professional AI security operations platform, not a basic student dashboard.
+
+IMPORTANT: This is an incremental enhancement. Preserve every existing working detection, classification, defense, sanitization, context-aware scanning, event logging, API, and security feature.
+
+Do not rebuild the defense engine or replace existing functionality.
+
+---
+
+# 1. MANDATORY INITIAL AUDIT — BEFORE CODING
+
+Inspect the existing implementation:
+
+- `backend/templates/index.html`
+- `backend/pipeline/defense.py`
+- `backend/pipeline/output_guardrails.py`
+- `backend/pipeline/detection_fusion.py`
+- `backend/pipeline/explanation.py`
+- `backend/pipeline/event_store.py`
+- `backend/pipeline/feedback.py`
+- `backend/pipeline/active_learning.py`
+- `backend/fastapi_app.py`
+- `backend/web.py`
+- Existing defense APIs, routes, tests, and documentation.
+
+Inspect the existing Defense Center workspace and identify every current feature.
+
+Create an initial traceability table:
+
+| Existing Feature | Backend Implementation | Current UI | Missing/Weak Part | Proposed Upgrade |
+|---|---|---|---|---|
+
+Identify:
+- Existing working controls.
+- Existing defense actions.
+- Existing enforcement statuses.
+- Existing defense metrics.
+- Existing event stream.
+- Existing API routes.
+- Existing visualizations.
+- Existing limitations.
+
+Do not create duplicate features or APIs.
+
+---
+
+# 2. PREMIUM DEFENSE CENTER EXPERIENCE
+
+Upgrade the existing Defense Center into a professional security operations workspace.
+
+## Visual Design Direction
+
+Create a sophisticated, premium security interface:
+
+- Deep navy / charcoal security workspace.
+- Carefully balanced cyan, emerald, amber, orange, and red accents.
+- High-quality typography and spacing.
+- Professional cards with subtle borders and depth.
+- Clear visual hierarchy.
+- Smooth but restrained transitions.
+- Consistent iconography.
+- Excellent information density without clutter.
+- Responsive desktop, tablet, and mobile layouts.
+- Polished light and dark theme compatibility if already supported.
+
+Avoid:
+- Generic template dashboard appearance.
+- Excessive gradients.
+- Unnecessary glowing effects.
+- Oversized empty cards.
+- Fake 3D visualizations.
+- Decorative controls without functionality.
+- Excessive animations that distract operators.
+
+The Defense Center should look like a serious enterprise AI security product.
+
+---
+
+# 3. DEFENSE OPERATIONS OVERVIEW
+
+Build a comprehensive defense overview using actual backend data.
+
+Display meaningful operational indicators such as:
+
+- Total defense decisions.
+- Blocked attacks.
+- Successfully sanitized inputs.
+- Monitor-only events.
+- Allowed inputs.
+- Failed defense operations.
+- Enforcement success/failure.
+- Pending review events.
+- Current defense operational status.
+
+Every metric must be derived from real backend events or actual defense results.
+
+Do not invent counts.
+
+When data is unavailable, show a clear unavailable/empty state.
+
+Each metric card should:
+- Show its actual value.
+- Have a concise explanation.
+- Show a meaningful trend only when historical data exists.
+- Link to the relevant detailed section where practical.
+- Update when actual backend data changes.
+
+---
+
+# 4. LIVE DEFENSE OPERATIONS VISUALIZATION
+
+This is a major requirement.
+
+Build a visually impressive live defense operations area showing how defense activity changes over time.
+
+Use the existing event store and SSE event stream where suitable.
+
+Do not create fake random telemetry.
+
+## A. Live Defense Activity Graph
+
+Build a real-time timeline or continuously updating chart.
+
+Show actual event activity, distinguishing:
+
+- BLOCK
+- SANITIZE_AND_FORWARD
+- MONITOR_ONLY
+- ALLOW
+- FAILED
+
+Use distinct visual styles for each action.
+
+Requirements:
+- Update from real incoming defense events.
+- Show event timestamps.
+- Show a clear time range.
+- Support empty and loading states.
+- Support connection/disconnection states.
+- Handle SSE reconnects.
+- Avoid duplicate events.
+- Prevent unbounded browser memory growth.
+- Allow operators to pause/resume visual updates without disabling backend security.
+- Show the last successful event update time.
+
+If no event arrives, the graph must remain stable. Never fabricate activity to make it appear live.
+
+## B. Defense Activity Tiles
+
+Create animated operational tiles for meaningful defense states:
+
+- Threat detected.
+- Defense decision made.
+- Attack blocked.
+- Input sanitized.
+- Monitoring active.
+- Enforcement failed.
+- Review required.
+
+Animations must be triggered by actual incoming events or real state changes.
+
+Examples:
+- A new BLOCK event briefly highlights the blocked-attack tile.
+- A SANITIZE_AND_FORWARD event updates the sanitized counter.
+- A FAILED event highlights the failure indicator.
+- A new event appears in the live activity stream.
+
+Do not animate values randomly.
+
+Use restrained motion and respect `prefers-reduced-motion`.
+
+## C. Defense Event Timeline
+
+Create a chronological event stream.
+
+Each event should show:
+- Timestamp.
+- Event ID/reference.
+- Threat classification.
+- Risk level.
+- Selected defense action.
+- Enforcement status.
+- Reason code.
+- Safe explanation.
+
+Never display raw prompts, secrets, credentials, or sensitive payloads.
+
+Allow an operator to open an event detail view using its safe metadata.
+
+---
+
+# 5. VISUAL DEFENSE EXECUTION FLOW
+
+Create a premium visual representation explaining how an incoming prompt passes through the defense process.
+
+Show the stages:
+
+1. Incoming Prompt
+2. Trust Boundary Inspection
+3. Threat Detection
+4. Multi-Layer Evidence Fusion
+5. Threat Classification
+6. Defense Policy Decision
+7. Defense Execution
+8. Post-Sanitization Rescan, when applicable
+9. Final Outcome
+
+Each stage should have a clear visual status:
+
+- Waiting
+- Processing
+- Completed
+- Blocked
+- Failed
+- Not Applicable
+
+When an actual defense event arrives, visually highlight the corresponding stages using available event metadata.
+
+Where complete stage telemetry does not exist, do not pretend to have observed individual execution timings or internal transitions.
+
+Instead, distinguish:
+- Observed backend stages.
+- Derived explanatory stages.
+- Unavailable telemetry.
+
+Provide an honest explanation for unavailable stages.
+
+The flow should make it easy to understand exactly how a defense decision was reached.
+
+---
+
+# 6. ADVANCED DEFENSE ACTION MONITOR
+
+Present the existing four defense actions professionally.
+
+## BLOCK
+Explain that the flagged input is stopped.
+
+Show the actual execution status.
+
+## SANITIZE_AND_FORWARD
+Explain that verified malicious instruction spans are redacted and the sanitized input is rescanned.
+
+Show:
+- Sanitization status.
+- Rescan outcome.
+- Whether forwarding was permitted.
+- Actual forwarding status.
+
+Preserve the current local-only forwarding restrictions.
+
+Do not claim external forwarding.
+
+## MONITOR_ONLY
+Explain that the event is monitored without enforcement.
+
+Clearly show that the input was not blocked merely because it was monitored.
+
+## ALLOW
+Explain that the current policy permitted the input.
+
+Do not describe ALLOW as proof of safety.
+
+For every action, distinguish:
+
+- Detection result.
+- Threat classification.
+- Risk score.
+- Defense policy decision.
+- Execution result.
+- Actual enforcement status.
+
+Never display a successful enforcement badge unless the backend explicitly confirms enforcement.
+
+---
+
+# 7. DEFENSE EFFECTIVENESS & SECURITY INSIGHTS
+
+Create a professional defense effectiveness section.
+
+Use actual event data to show:
+
+- Block rate.
+- Sanitization rate.
+- Monitor-only rate.
+- Allowed event rate.
+- Defense failure rate.
+- Classification distribution.
+- Action distribution.
+- Enforcement outcomes.
+
+Clearly define the denominator and time window for every percentage.
+
+Do not present a simulated or incomplete dataset as a real production benchmark.
+
+If the available event sample is insufficient, show an insufficient-data state.
+
+Do not claim that the system blocks every attack or guarantees complete protection.
+
+Provide a transparent limitations section.
+
+---
+
+# 8. DEFENSE EVENT INSPECTOR
+
+Create a detailed event inspector.
+
+When an operator selects an event, show:
+
+- Event reference.
+- Timestamp.
+- Threat family.
+- Matched rule IDs.
+- Detection evidence summary.
+- Classification.
+- Risk score, if available.
+- Defense action.
+- Defense reason code.
+- Enforcement status.
+- Sanitization result.
+- Rescan result.
+- Safe explanation.
+- Related feedback/review status, if available.
+
+Security requirements:
+- No raw prompt display.
+- No secret disclosure.
+- No unsafe HTML rendering.
+- No unauthorized modification of event history.
+- Proper authorization for privileged operations.
+
+Use safe DOM APIs.
+
+---
+
+# 9. DEFENSE POLICY AND CONFIGURATION EXPERIENCE
+
+Audit existing defense controls.
+
+Improve their presentation and usability without inventing new backend capabilities.
+
+If existing policy controls are available, provide:
+
+- Clear policy names.
+- Explanations.
+- Current state.
+- Scope.
+- Impact.
+- Confirmation before consequential changes.
+- Actual backend persistence status.
+
+Do not introduce decorative toggles.
+
+Do not create a UI control unless a real backend action exists.
+
+Do not silently change default defense policies.
+
+Any configuration change must use existing authorization and validation rules.
+
+---
+
+# 10. DEFENSE HEALTH & OPERATIONAL STATUS
+
+Build a dedicated defense health section.
+
+Distinguish:
+- Application health.
+- API health.
+- Detection pipeline availability.
+- Defense engine availability.
+- Redis/rate-limiting dependency health.
+- SSE connection health.
+- Model governance status.
+
+The unapproved research baseline must remain clearly identified as unapproved.
+
+Do not label the model as production-approved.
+
+A healthy API does not mean the application is safe from prompt injection.
+
+A working defense engine does not mean every defense action is successfully enforced.
+
+---
+
+# 11. INTERACTION & UX QUALITY
+
+Every visible button, filter, tab, card action, and control must work.
+
+Implement:
+- Functional event filters.
+- Time-range filters where backend data supports them.
+- Search by event reference.
+- Event detail inspection.
+- Live updates.
+- Pause/resume visual stream.
+- Refresh/retry where applicable.
+- Loading states.
+- Empty states.
+- Error states.
+- Accessible keyboard navigation.
+- Clear tooltips.
+- Responsive layouts.
+
+Do not leave placeholder buttons.
+
+Do not create fake actions.
+
+Do not use random data to demonstrate functionality.
+
+---
+
+# 12. BACKEND INTEGRATION
+
+Reuse existing APIs and SSE infrastructure first.
+
+Inspect existing routes before creating anything new.
+
+Only add a backend endpoint if a required real capability is missing.
+
+Any new endpoint must:
+- Follow existing authentication.
+- Follow existing rate limiting.
+- Validate all inputs.
+- Return bounded results.
+- Avoid exposing sensitive information.
+- Preserve backward compatibility.
+
+Do not add unnecessary dependencies.
+
+Do not create a second event store or duplicate event pipeline.
+
+---
+
+# 13. SECURITY, PRIVACY AND GOVERNANCE
+
+Preserve all existing security invariants:
+
+- No raw prompts in event logs.
+- No secrets in event responses.
+- No `innerHTML`.
+- No `dangerouslySetInnerHTML`.
+- No unauthorized external LLM calls.
+- No unauthorized external network calls.
+- No automatic retraining.
+- No automatic dataset export.
+- No automatic model approval.
+- No bypass of defense policies.
+- No false enforcement claims.
+
+Preserve:
+
+Model status: `UNAPPROVED_RESEARCH_BASELINE`
+
+Decision threshold: `0.50`
+
+Preserve all five protected SHA-256 assets:
+
+Model artifact:
+`22924c9057af9d0de66b2442d086870b007f76c221ef59b4b6eeb923bdc33c94`
+
+Model manifest:
+`024c66ecbc7aa01b90764edf4b87846e4a5df34ea054a53265bd5eed0657e15e`
+
+Split manifest:
+`46060bb7ae3df4572b18c1211d4f13305d7dc470e4e850bb24ffd15a590b22f8`
+
+Held-out test split:
+`ac08330c9ac2f3ed0845239b90e6639de4567f101d5aa488ad2f90fafd1c8cfb`
+
+Threshold policy:
+`91e6f3f069257cf38e858d4ad6b4a1c6d0289876a21323310b0d086fc62a8dca`
+
+Do not modify protected assets or datasets.
+
+---
+
+# 14. TESTING REQUIREMENTS
+
+Add focused tests for:
+
+- Defense Center rendering.
+- Existing defense actions.
+- Real event metric integration.
+- Live SSE updates.
+- Duplicate event handling.
+- Event stream reconnect.
+- Pause/resume behavior.
+- Event filtering.
+- Event inspector.
+- Missing and unavailable data.
+- Failed defense events.
+- Enforcement status accuracy.
+- Sanitization and rescan status.
+- No raw prompt exposure.
+- No secret exposure.
+- Responsive UI.
+- Accessibility.
+- No `innerHTML`.
+- No fake telemetry.
+- Existing detection and defense regression.
+
+Run the complete existing test suite.
+
+Report exact:
+- Tests executed.
+- Passed.
+- Failed.
+- Errors.
+- Skipped.
+- Duration.
+
+Do not hide failures or remove existing tests.
+
+---
+
+# 15. VISUAL QUALITY ACCEPTANCE CRITERIA
+
+The final Defense Center must demonstrate:
+
+1. A polished, premium enterprise security operations interface.
+2. A visually compelling live defense activity graph.
+3. Actual event-driven animated defense tiles.
+4. A clear end-to-end defense execution flow.
+5. Professional action and enforcement status indicators.
+6. A detailed, usable event inspector.
+7. Real backend-driven metrics.
+8. Responsive desktop and mobile layouts.
+9. Consistent visual language across all sections.
+10. No fake metrics, fake live events, or nonfunctional controls.
+
+Capture actual browser screenshots of:
+- Defense Center overview.
+- Live defense activity.
+- Defense execution flow.
+- Defense action monitor.
+- Event inspector.
+- Mobile Defense Center.
+
+Screenshots must come from the running application, not mockups.
+
+---
+
+# 16. DOCUMENTATION
+
+Create:
+
+`docs/defense_center_master_uiux_upgrade_report.md`
+
+Include:
+- Initial audit and traceability.
+- Existing features preserved.
+- New UI/UX improvements.
+- Backend integrations.
+- Live event and graph behavior.
+- Defense execution flow.
+- Event inspector.
+- Security/privacy controls.
+- Screenshots.
+- Test commands and exact results.
+- Five protected hash verification.
+- Remaining limitations.
+
+Use an honest status:
+- PASS
+- PASS WITH LIMITATIONS
+- BLOCKED
+
+---
+
+# EXECUTION BOUNDARY
+
+Complete only this Defense Center master UI/UX and visualization upgrade.
+
+Do not start Step 5 Closure Audit.
+Do not start model-governance vault implementation.
+Do not retrain or approve the model.
+Do not redesign unrelated workspaces.
+Do not rebuild the detection or defense engine.
+
+Preserve all existing working features.
+
+**First audit, then implement incrementally, test, capture real browser screenshots, document, and STOP for user review.**
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-31T20:20:36+06:00.
+
+The user's current state is as follows:
+Active Document: f:\PromptGuard-AI\tests\test_phase34_visualizations.py (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- f:\PromptGuard-AI\backend\templates\index.html (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\docs\gauge_needle_alignment_repair_report.md (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\docs\step5_threat_catalog_and_review_workflow_report.md (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\tests\test_step5_threat_catalog.py (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\backend\pipeline\threat_catalog.py (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

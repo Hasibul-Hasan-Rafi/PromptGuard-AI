@@ -1,0 +1,32 @@
+{
+    # Global options
+    admin off
+    email {$ACME_EMAIL:admin@example.com}
+}
+
+{$PROMPTGUARD_DOMAIN:localhost} {
+    # Automatic TLS / HTTPS with HTTP/3 support
+    encode zstd gzip
+
+    # Reverse proxy to backend promptguard container
+    reverse_proxy promptguard:8000 {
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+
+    # Production security response headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    # Low noise access logging
+    log {
+        output stdout
+        format console
+    }
+}

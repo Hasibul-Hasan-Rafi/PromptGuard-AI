@@ -1,0 +1,48 @@
+services:
+  promptguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - PROMPTGUARD_ENV=production
+      - PROMPTGUARD_TRUST_PROXY=true
+      - PROMPTGUARD_DOMAIN=${PROMPTGUARD_DOMAIN:-localhost}
+      - PROMPTGUARD_JWT_SECRET=${PROMPTGUARD_JWT_SECRET:-default_prod_jwt_secret_change_me}
+      - PROMPTGUARD_API_KEY_SALT=${PROMPTGUARD_API_KEY_SALT:-default_prod_key_salt_change_me}
+      - PROMPTGUARD_CORS_ORIGINS=${PROMPTGUARD_CORS_ORIGINS:-}
+    volumes:
+      - platform_data:/app/data
+      - ./models:/app/models:ro
+    expose:
+      - "8000"
+    networks:
+      - promptguard_net
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3 QUIC
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - promptguard
+    networks:
+      - promptguard_net
+
+volumes:
+  platform_data:
+    driver: local
+  caddy_data:
+    driver: local
+  caddy_config:
+    driver: local
+
+networks:
+  promptguard_net:
+    driver: bridge

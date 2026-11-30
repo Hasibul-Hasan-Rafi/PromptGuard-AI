@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  promptguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: promptguard-ai-core
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PROMPTGUARD_HOST=0.0.0.0
+      - PROMPTGUARD_PORT=8000
+      - PROMPTGUARD_DB_PATH=/app/data/telemetry.db
+      - PROMPTGUARD_API_KEY=${PROMPTGUARD_API_KEY:-}
+      # Set REDIS_URL to enable distributed rate limiting; leaves disabled when unset
+      # - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - promptguard-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status == 200 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional distributed rate-limiter service (activate by setting REDIS_URL on app)
+  redis:
+    image: redis:7-alpine
+    container_name: promptguard-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  promptguard-data:
+  redis-data:
+

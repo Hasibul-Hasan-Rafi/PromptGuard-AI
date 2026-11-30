@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <!-- Outer Metallic Chamfered Rim Gradient -->
+    <linearGradient id="pgRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.8" />
+      <stop offset="75%" stop-color="#6366F1" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Tactical Armor Outer Shell -->
+    <linearGradient id="pgArmorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="50%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+
+    <!-- Luminous Plasma Cyan-to-Indigo Core -->
+    <linearGradient id="pgPlasmaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="48%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+
+    <!-- Facet Shading (Left vs Right) -->
+    <linearGradient id="pgFacetLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="pgFacetRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- Top Specular Sheen Gradient -->
+    <linearGradient id="pgTopSheen" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Diamond Security Prism Gradient -->
+    <linearGradient id="pgPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Ambient Plasma Glow Filter -->
+    <filter id="pgShieldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#06B6D4" flood-opacity="0.45" />
+    </filter>
+
+    <!-- Core Luminous Neon Glow -->
+    <filter id="pgCoreGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#22D3EE" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- 1. Outer Multi-Layer Hexagonal Aegis Defense Shield -->
+  <path d="M 64 6 L 112 22 L 112 68 Q 112 94 64 122 Q 16 94 16 68 L 16 22 Z"
+        fill="url(#pgArmorGrad)"
+        stroke="url(#pgRimGrad)"
+        stroke-width="2.6"
+        stroke-linejoin="round"
+        filter="url(#pgShieldGlow)" />
+
+  <!-- 2. Dual-Wing Beveled Chamfer Facets -->
+  <!-- Left Wing (Darker facet) -->
+  <path d="M 64 8.5 L 18 23.5 L 18 68 Q 18 92.5 64 119.5 L 64 8.5 Z"
+        fill="url(#pgFacetLeft)" />
+  <!-- Right Wing (Brighter facet) -->
+  <path d="M 64 8.5 L 110 23.5 L 110 68 Q 110 92.5 64 119.5 L 64 8.5 Z"
+        fill="url(#pgFacetRight)" />
+
+  <!-- 3. Inner Plasma Defense Shield Rim (Layer 2) -->
+  <path d="M 64 18 L 98 30 L 98 66 Q 98 87 64 109 Q 30 87 30 66 L 30 30 Z"
+        fill="#070D1F"
+        stroke="url(#pgPlasmaGrad)"
+        stroke-width="2"
+        stroke-linejoin="round" />
+
+  <!-- 4. Subtle Internal Neural Circuit Trace Lattice -->
+  <g stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center spine & branches -->
+    <path d="M 64 24 L 46 38 L 46 60 L 64 74 L 82 60 L 82 38 Z" fill="none" opacity="0.35" />
+    <path d="M 46 60 L 36 68 L 36 76 L 48 88 L 64 102 L 80 88 L 92 76 L 92 68 L 82 60" fill="none" opacity="0.3" />
+    <line x1="64" y1="18" x2="64" y2="34" />
+    <line x1="30" y1="46" x2="46" y2="46" />
+    <line x1="82" y1="46" x2="98" y2="46" />
+  </g>
+  <!-- Circuit Lattice Nodes -->
+  <circle cx="64" cy="24" r="2.5" fill="#22D3EE" filter="url(#pgCoreGlow)" />
+  <circle cx="46" cy="38" r="2" fill="#38BDF8" />
+  <circle cx="82" cy="38" r="2" fill="#818CF8" />
+  <circle cx="36" cy="68" r="1.8" fill="#06B6D4" />
+  <circle cx="92" cy="68" r="1.8" fill="#6366F1" />
+  <circle cx="64" cy="102" r="2.2" fill="#22D3EE" />
+
+  <!-- 5. Central Diamond Security Prism -->
+  <polygon points="64,36 90,64 64,92 38,64"
+           fill="url(#pgPrismGrad)"
+           stroke="#38BDF8"
+           stroke-width="1.6"
+           stroke-linejoin="round" />
+
+  <!-- 6. AI Prompt Sentinel Emblem (>_) fused with Diamond Prism -->
+  <!-- Cyan Plasma Glow Underlay for Chevron -->
+  <polyline points="46,51 61,64 46,77"
+            fill="none"
+            stroke="#06B6D4"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.45"
+            filter="url(#pgCoreGlow)" />
+  <!-- Crisp Foreground Chevron -->
+  <polyline points="46,51 61,64 46,77"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="4.2"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+
+  <!-- Cyan Plasma Glow Underlay for Prompt Cursor -->
+  <line x1="68" y1="77" x2="84" y2="77"
+        stroke="#06B6D4"
+        stroke-width="6.5"
+        stroke-linecap="round"
+        opacity="0.45"
+        filter="url(#pgCoreGlow)" />
+  <!-- Crisp Foreground Prompt Cursor -->
+  <line x1="68" y1="77" x2="84" y2="77"
+        stroke="#22D3EE"
+        stroke-width="4.2"
+        stroke-linecap="round" />
+
+  <!-- 7. Top Specular Armor Sheen -->
+  <path d="M 32 15 Q 64 8 96 15 Q 64 25 32 15 Z"
+        fill="url(#pgTopSheen)" />
+</svg>

@@ -1,0 +1,18 @@
+# PromptGuard-AI - ML Training & Inference Dependencies (Phase 24 Prerequisite)
+# Documented minimal pinned/constrained requirements for baseline TF-IDF + Logistic Regression
+# Note: These dependencies are specified for Phase 24 model training and are NOT installed in Phase 23.
+
+numpy>=2.1.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+scikit-learn>=1.5.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+
+# Phase 31.x - Web Framework, ASGI Server, Redis Client & Testing Dependencies
+fastapi==0.162.0
+uvicorn==0.54.0
+redis==8.1.0
+httpx==0.28.1
+starlette==1.10.0
+pydantic==2.14.1
+pypdf>=5.0.0
+

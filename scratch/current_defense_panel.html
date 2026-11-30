@@ -1,0 +1,164 @@
+id="panel-defense" role="tabpanel" aria-labelledby="tab-defense" tabindex="0"
+          hidden>
+          <div class="page-heading">
+            <div class="intro">
+              <p class="eyebrow">Defensive posture</p>
+              <h1>Defense Center</h1>
+              <p class="intro-copy">Review the current defense pipeline. This view separates what has been detected from
+                what actions are actually enforced.</p>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <!-- Detection findings -->
+            <div class="card" id="defense-findings">
+              <p class="section-kicker">Detection findings</p>
+              <h3 class="card-heading">Pattern Match Results</h3>
+              <div id="defense-findings-empty" class="quiet-state">
+                <strong>No analysis yet</strong>
+                <span>Submit text in the Detection Center to see findings here.</span>
+              </div>
+              <ul class="fact-list" id="defense-findings-list" hidden></ul>
+            </div>
+
+            <!-- Input validation -->
+            <div class="card">
+              <p class="section-kicker">Input &amp; transport validation</p>
+              <h3 class="card-heading">Request Validation</h3>
+              <p class="card-copy">These checks are enforced by the backend before analysis begins.</p>
+              <ul class="fact-list">
+                <li><span class="fact-marker" aria-hidden="true"></span> Content-Type must be application/json</li>
+                <li><span class="fact-marker" aria-hidden="true"></span> Content-Length header is required and validated
+                </li>
+                <li><span class="fact-marker" aria-hidden="true"></span> Request body must be valid UTF-8 JSON</li>
+                <li><span class="fact-marker" aria-hidden="true"></span> A string field named "text" is required</li>
+                <li><span class="fact-marker" aria-hidden="true"></span> Maximum request size: 65,536 bytes (64 KiB)
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Defense pipeline -->
+          <div class="card" style="margin-top: 1rem;">
+            <p class="section-kicker">Defense pipeline</p>
+            <h3 class="card-heading">Actions &amp; Mitigations</h3>
+            <p class="card-copy">This pipeline shows what actions are currently implemented and which are recommended
+              but not yet enforced.</p>
+
+            <div class="defense-pipeline">
+              <div class="pipeline-stage">
+                <div class="pipeline-stage-header">
+                  <span class="pipeline-num">1</span>
+                  <span class="pipeline-stage-title">Input Validation</span>
+                  <span class="status-badge active">Active</span>
+                </div>
+                <div class="pipeline-stage-body">
+                  <p>The server validates content type, content length, JSON structure, and the presence of a string
+                    text field before processing. Malformed or oversized requests are rejected.</p>
+                </div>
+              </div>
+
+              <div class="pipeline-stage">
+                <div class="pipeline-stage-header">
+                  <span class="pipeline-num">2</span>
+                  <span class="pipeline-stage-title">Pattern Detection</span>
+                  <span class="status-badge active">Active</span>
+                </div>
+                <div class="pipeline-stage-body">
+                  <p>Text is checked against four regex-based injection rules (PG-INJ-001 through PG-INJ-004). Matches
+                    are reported but the text is not blocked or modified.</p>
+                </div>
+              </div>
+
+              <div class="pipeline-stage">
+                <div class="pipeline-stage-header">
+                  <span class="pipeline-num">3</span>
+                  <span class="pipeline-stage-title">Safe Response Handling</span>
+                  <span class="status-badge active">Active</span>
+                </div>
+                <div class="pipeline-stage-body">
+                  <p>Error responses never echo submitted text. Server exceptions are sanitized. The frontend uses safe
+                    DOM operations (textContent, createElement) to prevent markup injection.</p>
+                </div>
+              </div>
+
+              <div class="pipeline-stage" id="stage-blocking-sanitization">
+                <div class="pipeline-stage-header">
+                  <span class="pipeline-num">4</span>
+                  <span class="pipeline-stage-title">Active Defense (Blocking &amp; Sanitization)</span>
+                  <span class="status-badge active">Active</span>
+                </div>
+                <div class="pipeline-stage-body">
+                  <p>Enforces deterministic defense policies: <strong>BLOCK</strong> halts injection transmission;
+                    <strong>SANITIZE_AND_FORWARD</strong> safely redacts verified spans with re-scan validation;
+                    <strong>MONITOR_ONLY</strong> logs security events without transmission. External forwarding is
+                    strictly prohibited.</p>
+                </div>
+              </div>
+
+              <div class="pipeline-stage not-enforced">
+                <div class="pipeline-stage-header">
+                  <span class="pipeline-num">5</span>
+                  <span class="pipeline-stage-title">Rate Limiting &amp; Logging</span>
+                  <span class="status-badge planned">Recommended</span>
+                </div>
+                <div class="pipeline-stage-body">
+                  <p>Rate limiting and audit logging for analysis requests are not currently implemented. These are
+                    recommended for production deployment to support incident investigation.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Defense Enforcement Card -->
+            <div class="card" id="defense-action-card" style="margin-top: 1rem;">
+              <p class="section-kicker">Active Defense Decision</p>
+              <h3 class="card-heading">Policy Enforcement &amp; Sanitization</h3>
+              <div id="defense-action-empty" class="quiet-state">
+                <strong>No defense decision yet</strong>
+                <span>Submit text in the Detection Center to view active defense enforcement here.</span>
+              </div>
+              <div id="defense-action-content" hidden>
+                <div class="report-grid">
+                  <div class="report-field">
+                    <span class="report-label">Defense Action</span>
+                    <span class="report-value" id="defense-action-badge">BLOCK</span>
+                  </div>
+                  <div class="report-field">
+                    <span class="report-label">Enforcement Status</span>
+                    <span class="report-value" id="defense-status-badge">ENFORCED</span>
+                  </div>
+                  <div class="report-field">
+                    <span class="report-label">Reason Code</span>
+                    <span class="report-value" id="defense-reason-code">BLOCKED_INSTRUCTION_OVERRIDE</span>
+                  </div>
+                  <div class="report-field">
+                    <span class="report-label">Forwarding Status</span>
+                    <span class="report-value" id="defense-forwarding-status">NOT_FORWARDED</span>
+                  </div>
+                </div>
+                <div class="report-section" id="defense-sanitization-section" hidden>
+                  <h4 class="report-section-title">Sanitized Candidate Preview</h4>
+                  <div class="report-section-body">
+                    <p class="input-help">Deterministic surgical span redaction was applied and verified safe on
+                      re-scan.</p>
+                    <pre class="rule-id" id="defense-sanitized-preview"
+                      style="white-space: pre-wrap; font-size: 0.8rem; padding: 0.5rem;"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-note" style="margin-top: 1rem;">
+            <span aria-hidden="true">ⓘ</span>
+            <span><strong>Transparency notice:</strong> Active defense policies (BLOCK, SANITIZE_AND_FORWARD,
+              MONITOR_ONLY) are evaluated locally per configured policy. Enforcement outcomes distinguish between
+              ENFORCED, SIMULATED, FAILED, and NOT_APPLICABLE. External prompt forwarding remains strictly prohibited
+              (LOCAL_DEFENSE_ONLY).</span>
+          </div>
+        </section>
+
+        <!-- ──────────────────────────────────────────────────────────
+             PANEL D: DEEP ANALYSIS LAB
+             ────────────────────────────────────────────────────────── -->
+        <section class="section-panel" 

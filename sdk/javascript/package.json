@@ -1,0 +1,19 @@
+{
+  "name": "@promptguard/sdk",
+  "version": "2.0.0",
+  "description": "Official JavaScript/TypeScript SDK for PromptGuard-AI Enterprise Detection",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "prompt-injection",
+    "ai-security",
+    "promptguard",
+    "llm-defense",
+    "jailbreak-detection"
+  ],
+  "author": "PromptGuard-AI Team",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,133 @@
+<div class="card security-posture-card" id="security-posture-card" style="margin-top: 1rem;">
+            <div class="posture-header">
+              <div>
+                <p class="section-kicker">System Integrity &amp; Safety</p>
+                <h3 class="card-heading">Application Security Posture</h3>
+              </div>
+              <div class="posture-overall-badge" id="posture-overall-badge">
+                <span class="posture-status-dot" aria-hidden="true"></span>
+                <span id="posture-overall-text">SYSTEM OPERATIONAL (FAIL-CLOSED RULES ACTIVE)</span>
+              </div>
+            </div>
+
+            <!-- System Safety Gauge Visual Component -->
+            <div class="safety-gauge-layout" id="safety-gauge-container">
+              <div class="safety-gauge-body">
+                <div class="gauge-svg-wrap">
+                  <svg id="safety-gauge-svg" viewBox="0 0 280 155" width="280" height="155" class="threat-gauge-svg" style="overflow: hidden;"
+                    role="img" aria-label="System Safety Score Gauge">
+                    <!-- Background Arc -->
+                    <path d="M 30 140 A 110 110 0 0 1 250 140" fill="none" stroke="#1e293b" stroke-width="16"
+                      stroke-linecap="round" />
+                    <!-- Graduated Teal / Green Arcs -->
+                    <path id="safety-arc-degraded" d="M 30 140 A 110 110 0 0 1 62.2 62.2" fill="none" stroke="#0f766e"
+                      stroke-width="16" opacity="0.85" />
+                    <path id="safety-arc-restricted" d="M 62.2 62.2 A 110 110 0 0 1 140 30" fill="none" stroke="#0d9488"
+                      stroke-width="16" opacity="0.85" />
+                    <path id="safety-arc-active" d="M 140 30 A 110 110 0 0 1 217.8 62.2" fill="none" stroke="#06b6d4"
+                      stroke-width="16" opacity="0.85" />
+                    <path id="safety-arc-enforcing" d="M 217.8 62.2 A 110 110 0 0 1 250 140" fill="none"
+                      stroke="#10b981" stroke-width="16" opacity="0.85" />
+
+                    <!-- Ticks & Range Labels -->
+                    <line x1="30" y1="140" x2="16" y2="140" stroke="#64748b" stroke-width="2" />
+                    <text x="12" y="144" fill="#94a3b8" font-size="10" font-family="sans-serif"
+                      text-anchor="end">0</text>
+                    <text x="56" y="52" fill="#94a3b8" font-size="10" font-family="sans-serif"
+                      text-anchor="end">25</text>
+                    <text x="140" y="20" fill="#94a3b8" font-size="10" font-family="sans-serif"
+                      text-anchor="middle">50</text>
+                    <text x="224" y="52" fill="#94a3b8" font-size="10" font-family="sans-serif"
+                      text-anchor="start">75</text>
+                    <line x1="250" y1="140" x2="264" y2="140" stroke="#64748b" stroke-width="2" />
+                    <text x="268" y="144" fill="#94a3b8" font-size="10" font-family="sans-serif"
+                      text-anchor="start">100</text>
+
+                    <!-- Safety Stage Labels -->
+                    <text x="52" y="125" fill="#0f766e" font-size="9" font-weight="600"
+                      text-anchor="middle">OFFLINE</text>
+                    <text x="95" y="68" fill="#0d9488" font-size="9" font-weight="600"
+                      text-anchor="middle">RESTRICT</text>
+                    <text x="185" y="68" fill="#06b6d4" font-size="9" font-weight="600"
+                      text-anchor="middle">ACTIVE</text>
+                    <text x="228" y="125" fill="#10b981" font-size="9" font-weight="600"
+                      text-anchor="middle">ENFORCE</text>
+
+                    <!-- Center Pivot -->
+                    <circle cx="140" cy="140" r="12" fill="#0f172a" stroke="#10b981" stroke-width="3" />
+                    <circle cx="140" cy="140" r="4" fill="#10b981" />
+
+                    <!-- Needle pointing toward 100% (right, +90deg) initially -->
+                    <g id="safety-gauge-needle-group" class="gauge-needle" transform="rotate(90 140 140)">
+                      <polygon points="137,140 140,42 143,140" fill="#34d399" stroke="#059669" stroke-width="0.5" />
+                      <circle cx="140" cy="42" r="3" fill="#6ee7b7" />
+                    </g>
+                  </svg>
+                </div>
+                <div class="safety-gauge-details">
+                  <span class="panel-kicker">Operational Integrity</span>
+                  <div class="gauge-readout">
+                    <span class="gauge-score-val" id="safety-gauge-score-val" style="color: #34d399;">100</span>
+                    <span class="gauge-score-max">/ 100</span>
+                  </div>
+                  <div class="gauge-tier-container">
+                    <span class="gauge-tier-badge tier-low" id="safety-gauge-tier-badge"
+                      style="background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(16,185,129,0.4);">DEFENSES
+                      OPERATIONAL (100%)</span>
+                  </div>
+                  <p class="gauge-explanation-note" id="safety-gauge-note">
+                    System safety score reflects local defense pipeline readiness, active rule enforcement, and
+                    fail-closed rate limiting. It evaluates defensive infrastructure health, NOT prompt safety.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="posture-distinction-banner">
+              <span class="posture-info-icon" aria-hidden="true">ℹ</span>
+              <p class="posture-distinction-text">
+                <strong>Governance &amp; Safety Scope:</strong> Operational status confirms that the local rule
+                detector, rate-limiting guards, and audit trail are active and healthy. It does <em>not</em> imply that
+                incoming user prompts are inherently safe or risk-free.
+              </p>
+            </div>
+            <div class="posture-grid">
+              <div class="posture-item">
+                <div class="posture-item-head">
+                  <span class="posture-indicator ready" id="posture-ind-rules" aria-hidden="true">●</span>
+                  <span class="posture-label">Detection Rule Engine</span>
+                </div>
+                <span class="posture-val" id="posture-val-rules">4 Implemented Rules (Active)</span>
+              </div>
+              <div class="posture-item">
+                <div class="posture-item-head">
+                  <span class="posture-indicator warning" id="posture-ind-model" aria-hidden="true">▲</span>
+                  <span class="posture-label">Baseline ML Model</span>
+                </div>
+                <span class="posture-val" id="posture-val-model">UNAPPROVED_RESEARCH_BASELINE (Isolated)</span>
+              </div>
+              <div class="posture-item">
+                <div class="posture-item-head">
+                  <span class="posture-indicator ready" id="posture-ind-ratelimit" aria-hidden="true">●</span>
+                  <span class="posture-label">API Rate Limiter</span>
+                </div>
+                <span class="posture-val" id="posture-val-ratelimit">Enforcing (Fail-Closed Backend)</span>
+              </div>
+              <div class="posture-item">
+                <div class="posture-item-head">
+                  <span class="posture-indicator ready" id="posture-ind-events" aria-hidden="true">●</span>
+                  <span class="posture-label">Event Store &amp; Telemetry</span>
+                </div>
+                <span class="posture-val" id="posture-val-events">Privacy-Safe Local Deque (1000 Max)</span>
+              </div>
+              <div class="posture-item">
+                <div class="posture-item-head">
+                  <span class="posture-indicator neutral" id="posture-ind-forwarding" aria-hidden="true">■</span>
+                  <span class="posture-label">Downstream Forwarding</span>
+                </div>
+                <span class="posture-val" id="posture-val-forwarding">PROHIBITED (Local Evaluation Only)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Observed SOC Telemetry Summary -->
+          

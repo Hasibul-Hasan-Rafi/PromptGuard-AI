@@ -1,0 +1,311 @@
+/* PromptGuard AI — Options Page Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: #0b0f19;
+  color: #f8fafc;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.pg-options-layout {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.pg-options-header {
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 20px;
+}
+
+.pg-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pg-header-logo {
+  border-radius: 8px;
+}
+
+.pg-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pg-header-sub {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Notice Banner */
+.pg-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #34d399;
+  transition: opacity 0.2s ease;
+}
+
+.pg-notice-error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #f87171;
+}
+
+.pg-notice-hidden {
+  display: none;
+}
+
+/* Card */
+.pg-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pg-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pg-card-desc {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: -8px;
+}
+
+/* Form Groups */
+.pg-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pg-form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.pg-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pg-input {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pg-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.pg-input-wrapper .pg-input {
+  padding-right: 44px;
+}
+
+.pg-input-action-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 14px;
+}
+
+.pg-input-action-btn:hover {
+  color: #f8fafc;
+}
+
+.pg-input-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.pg-input-hint code {
+  background: #1e293b;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 11px;
+}
+
+.pg-input-hint a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.pg-input-hint a:hover {
+  text-decoration: underline;
+}
+
+.pg-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.pg-test-status {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pg-test-status.success {
+  color: #34d399;
+}
+
+.pg-test-status.error {
+  color: #f87171;
+}
+
+/* Radios */
+.pg-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pg-radio-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  background: #0f172a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pg-radio-label:hover {
+  border-color: #334155;
+}
+
+.pg-radio-label input[type="radio"] {
+  margin-top: 3px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.pg-radio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pg-radio-title {
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.pg-radio-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+/* Card Buttons */
+.pg-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Save Bar */
+.pg-save-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.pg-privacy-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-size: 12px;
+  transition: opacity 0.15s ease;
+}
+
+.pg-privacy-link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+.pg-typing-checkbox {
+  margin-top: 3px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* Buttons */
+.pg-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.pg-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.pg-btn-secondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+.pg-btn-secondary:hover {
+  background: #334155;
+  color: #ffffff;
+}

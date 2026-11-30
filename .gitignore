@@ -1,0 +1,52 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+client_secret*.json
+
+# IDE
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model files
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Local dataset payloads
+/dataset/raw/
+/dataset/processed/
+/dataset/custom/
+/dataset/splits/
+
+# Logs
+*.log
+data/dev_mail.log
+
+# Extension builds
+extension/*.zip
+promptguard-extension.zip
+
+# Local SQLite databases & journals
+*.db-wal
+*.db-shm
+data/telemetry.db
+data/telemetry.db*
+data/platform.db*
+data/platform.db
+data/platform.db-wal
+data/platform.db-shm
+
+# OS
+.DS_Store
+Thumbs.db

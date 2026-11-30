@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptGuard AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="pg-popup-container">
+    <!-- Header -->
+    <header class="pg-popup-header">
+      <div class="pg-brand">
+        <img src="icons/icon32.png" alt="PromptGuard" class="pg-logo" width="24" height="24">
+        <span class="pg-title">PromptGuard <span class="pg-title-ai">AI</span></span>
+      </div>
+      <button type="button" class="pg-status-pill" id="backendStatusPill" title="Click to toggle Quick Connect">
+        <span class="pg-status-dot" id="backendStatusDot"></span>
+        <span class="pg-status-label" id="backendStatusLabel">Checking...</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Quick Connect Panel -->
+    <section id="quickConnectPanel" class="pg-card pg-quick-connect pg-hidden">
+      <div class="pg-qc-header">
+        <span class="pg-qc-title">Quick Connect Server</span>
+        <button type="button" id="closeQuickConnectBtn" class="pg-text-btn" aria-label="Close Quick Connect">&times;</button>
+      </div>
+      <div class="pg-qc-body">
+        <div class="pg-qc-field">
+          <label for="qcApiKey" class="pg-label-xs">Developer API Key (Optional on Localhost)</label>
+          <input type="password" id="qcApiKey" class="pg-input-sm" placeholder="pg_live_... (optional on localhost)" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="pg-qc-field">
+          <label for="qcPortSelect" class="pg-label-xs">Target Server Endpoint</label>
+          <div class="pg-qc-port-row">
+            <select id="qcPortSelect" class="pg-select-sm">
+              <option value="http://127.0.0.1:8000/api/v1/scan">Port 8000 (Default)</option>
+              <option value="http://127.0.0.1:8001/api/v1/scan">Port 8001 (Dev / Alt)</option>
+            </select>
+            <button type="button" id="qcAutoDetectBtn" class="pg-btn pg-btn-xs">Auto-Detect</button>
+          </div>
+        </div>
+        <div id="qcStatusMsg" class="pg-qc-status-msg"></div>
+        <button type="button" id="qcSaveBtn" class="pg-btn pg-btn-primary pg-btn-sm pg-qc-save-btn">Save &amp; Connect</button>
+      </div>
+    </section>
+
+    <!-- Primary Workspace Tabs -->
+    <nav class="pg-tabs" role="tablist" aria-label="Protection Workspaces">
+      <button type="button" role="tab" id="tabBtnDownloadShield" class="pg-tab-btn pg-tab-active" aria-selected="true" aria-controls="panelDownloadShield">Download Shield</button>
+      <button type="button" role="tab" id="tabBtnPromptGuard" class="pg-tab-btn" aria-selected="false" aria-controls="panelPromptGuard">Prompt Guard</button>
+    </nav>
+
+    <!-- Tab 1: Real-Time Universal File Download Shield -->
+    <div id="panelDownloadShield" class="pg-tab-panel" role="tabpanel" aria-labelledby="tabBtnDownloadShield">
+      <section class="pg-section pg-card pg-controls">
+        <div class="pg-control-row">
+          <div>
+            <div class="pg-label">Real-Time Download Guard</div>
+            <div class="pg-subtext" id="downloadAuthStatusLine">Checking local workstation protection...</div>
+          </div>
+          <label class="pg-switch" aria-label="Toggle Real-Time Download Guard">
+            <input type="checkbox" id="downloadGuardToggle" checked>
+            <span class="pg-slider"></span>
+          </label>
+        </div>
+
+        <div class="pg-control-row pg-divider pg-dl-policy-row">
+          <div class="pg-dl-policy-label-wrap">
+            <div class="pg-label">Quarantine Policy</div>
+            <div class="pg-subtext">Applies to all browser downloads</div>
+          </div>
+          <select id="downloadPolicySelect" class="pg-select-sm pg-dl-policy-select" aria-label="Download Policy Mode">
+            <option value="strict">Strict (Block)</option>
+            <option value="sanitize">Sanitize</option>
+            <option value="monitor">Monitor</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Manual File Scanner Action -->
+      <section class="pg-card pg-manual-scan-card">
+        <div class="pg-manual-scan-row">
+          <div>
+            <div class="pg-label">On-Demand Local File Scan</div>
+            <div class="pg-subtext" id="manualScanStatus">PDF, Office, ZIP, Code, HTML, Binaries (up to 100 MB)</div>
+          </div>
+          <button type="button" id="manualScanBtn" class="pg-btn pg-btn-xs pg-btn-scan-manual">Scan Any File Now</button>
+        </div>
+        <input type="file" id="manualFileInput" class="pg-hidden">
+      </section>
+
+      <!-- Detailed Blocked / Scanned File Forensic Card -->
+      <section id="downloadDetailCard" class="pg-card pg-dl-detail-card">
+        <div id="dlDetailEmpty" class="pg-empty-state">No downloads scanned yet. Download any file or click Scan Any File Now above.</div>
+        <div id="dlDetailContent" class="pg-hidden">
+          <div class="pg-dl-detail-top">
+            <span id="dlDetailVerdictBadge" class="pg-dl-verdict-badge">VERIFIED SAFE</span>
+            <span id="dlDetailRiskScore" class="pg-dl-risk-score">0% Risk</span>
+          </div>
+          <div id="dlDetailFilename" class="pg-dl-filename">artifact.pdf</div>
+          <div id="dlDetailMeta" class="pg-dl-meta">0 KB &middot; application/pdf</div>
+          <div id="dlDetailReason" class="pg-dl-reason">Verified safe across all 5 forensic layers.</div>
+          <div id="dlDetailBreakdownChips" class="pg-dl-chips"></div>
+          <div id="dlDetailFindingsWrap" class="pg-dl-findings-wrap pg-hidden">
+            <div class="pg-label-xs">Top Forensic Findings</div>
+            <div id="dlDetailFindingsList" class="pg-dl-findings-list"></div>
+          </div>
+          <button type="button" id="openForensicConsoleBtn" class="pg-btn pg-btn-primary pg-dl-console-btn pg-hidden">Open Full Forensic Console</button>
+        </div>
+      </section>
+
+      <!-- Recent Download Scans History -->
+      <section class="pg-section pg-activity-section">
+        <div class="pg-section-header">
+          <span class="pg-section-title">Recent Download Scans</span>
+          <button type="button" id="clearDownloadHistoryBtn" class="pg-text-btn">Clear</button>
+        </div>
+        <div id="downloadHistoryList" class="pg-activity-container"></div>
+      </section>
+    </div>
+
+    <!-- Tab 2: Prompt Injection Guard Controls & Activity -->
+    <div id="panelPromptGuard" class="pg-tab-panel pg-hidden" role="tabpanel" aria-labelledby="tabBtnPromptGuard">
+      <section class="pg-section pg-card pg-controls">
+        <div class="pg-control-row">
+          <div>
+            <div class="pg-label">Protection Shield</div>
+            <div class="pg-subtext">Real-time prompt injection interception</div>
+          </div>
+          <label class="pg-switch" aria-label="Toggle Protection Shield">
+            <input type="checkbox" id="guardToggle" checked>
+            <span class="pg-slider"></span>
+          </label>
+        </div>
+
+        <div class="pg-control-row pg-control-stacked pg-divider">
+          <div class="pg-control-header">
+            <div class="pg-label">Enforcement Mode</div>
+            <div class="pg-subtext">Policy when threats or timeouts occur</div>
+          </div>
+          <select id="guardModeSelect" class="pg-select" aria-label="Enforcement Mode">
+            <option value="warn">Warn (Monitor Mode — Default)</option>
+            <option value="strict">Strict (Fail-Closed)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Session Metrics Grid -->
+      <section class="pg-section">
+        <div class="pg-metrics-grid">
+          <div class="pg-metric-card">
+            <div class="pg-metric-value" id="scannedMetric">0</div>
+            <div class="pg-metric-label">Scanned</div>
+          </div>
+          <div class="pg-metric-card pg-metric-blocked">
+            <div class="pg-metric-value" id="blockedMetric">0</div>
+            <div class="pg-metric-label">Blocked</div>
+          </div>
+          <div class="pg-metric-card pg-metric-sanitized">
+            <div class="pg-metric-value" id="sanitizedMetric">0</div>
+            <div class="pg-metric-label">Sanitized</div>
+          </div>
+          <div class="pg-metric-card pg-metric-allowed">
+            <div class="pg-metric-value" id="allowedMetric">0</div>
+            <div class="pg-metric-label">Allowed</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Safe Activity Log (No Raw Prompts) -->
+      <section class="pg-section pg-activity-section">
+        <div class="pg-section-header">
+          <span class="pg-section-title">Recent Detections</span>
+          <button type="button" id="clearHistoryBtn" class="pg-text-btn">Clear</button>
+        </div>
+        <div id="activityContainer" class="pg-activity-container">
+          <!-- Rendered safely via DOM API in popup.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer Actions -->
+    <footer class="pg-popup-footer">
+      <button type="button" id="openOptionsBtn" class="pg-btn pg-btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+      <button type="button" id="openPortalBtn" class="pg-btn pg-btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <span>Developer Portal</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

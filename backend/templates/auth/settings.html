@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Settings &mdash; PromptGuard AI Enterprise</title>
+  <link rel="icon" type="image/svg+xml" href="/static/common/logo.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="/static/common/favicon-32x32.png">
+  <link rel="alternate icon" type="image/png" sizes="16x16" href="/static/common/favicon-16x16.png">
+  <link rel="stylesheet" href="/static/common/theme.css">
+  <link rel="stylesheet" href="/static/auth/auth.css">
+</head>
+<body>
+  <!-- Shared Enterprise Header Navigation -->
+  <header class="pg-header" role="banner">
+    <div class="pg-nav-container">
+      <a href="/" class="pg-nav-brand">
+        <img class="pg-nav-logo" src="/static/common/logo.svg" alt="PromptGuard AI" width="36" height="36">
+        <div class="pg-nav-brand-text">
+          <span class="pg-nav-brand-top">
+            <span class="pg-brand-name" data-i18n="brand_name">PromptGuard</span>
+            <span class="pg-brand-badge">AI</span>
+          </span>
+          <span class="pg-brand-sub">LLM SECURITY GATEWAY</span>
+        </div>
+      </a>
+      <nav class="pg-nav-links" aria-label="Main Navigation">
+        <a href="/" class="pg-nav-link" data-i18n="nav_workspace">&larr; Workspace (/)</a>
+        <a href="/dashboard/developer" class="pg-nav-link" data-i18n="nav_developer">Developer Portal</a>
+        <a href="/dashboard/settings" class="pg-nav-link active" data-i18n="nav_settings">Security &amp; Settings</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <button id="pgLangToggleBtn" class="pg-nav-icon-btn" title="Toggle Language (বাং / EN)" aria-label="Toggle Language">বাং</button>
+        <button id="pgThemeToggleBtn" class="pg-nav-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Dark or Light Theme">☀️</button>
+        <div id="pgNavUserArea" class="pg-nav-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-layout" role="main">
+    <div class="auth-header">
+      <h1 class="auth-title" data-i18n="settings_title">Security &amp; Account Settings</h1>
+      <p class="auth-subtitle" data-i18n="settings_sub">Manage multi-device sessions, 2FA, guardrails, appearance, and privacy data</p>
+    </div>
+
+    <div id="settings-alert" class="alert" role="alert" aria-live="polite"></div>
+
+    <!-- 5-Tab Navigation Bar -->
+    <div class="auth-tab-bar auth-tab-bar-spaced" role="tablist">
+      <button class="auth-tab-btn active" id="settings-tab-btn-profile" type="button" role="tab" aria-selected="true" data-tab="tab-profile" data-i18n="tab_profile">Profile &amp; Identity</button>
+      <button class="auth-tab-btn" id="settings-tab-btn-appearance" type="button" role="tab" aria-selected="false" data-tab="tab-appearance" data-i18n="tab_appearance">Appearance &amp; Preferences</button>
+      <button class="auth-tab-btn" id="settings-tab-btn-security" type="button" role="tab" aria-selected="false" data-tab="tab-security" data-i18n="tab_security">Security &amp; 2FA</button>
+      <button class="auth-tab-btn" id="settings-tab-btn-guardrails" type="button" role="tab" aria-selected="false" data-tab="tab-guardrails" data-i18n="tab_guardrails">AI Guardrails &amp; Alerts</button>
+      <button class="auth-tab-btn" id="settings-tab-btn-privacy" type="button" role="tab" aria-selected="false" data-tab="tab-privacy" data-i18n="tab_privacy">Data &amp; Privacy</button>
+    </div>
+
+    <!-- ── Tab 1: Profile & Identity ───────────────────────────────────────── -->
+    <div class="settings-tab-panel" id="panel-tab-profile">
+      <!-- Avatar Studio -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="avatar_studio_title">Avatar Studio</h2>
+            <p class="settings-card-desc" data-i18n="avatar_studio_desc">Personalize your security avatar across the workspace and API events</p>
+          </div>
+        </div>
+        <div class="settings-avatar-studio">
+          <div class="settings-avatar-wrapper">
+            <img id="settings-avatar-img" class="settings-avatar-img settings-avatar-img-hidden" alt="User avatar">
+            <div id="settings-avatar-fallback" class="settings-avatar-fallback">U</div>
+            <span class="settings-avatar-online-dot" title="Session Active"></span>
+          </div>
+          <div class="settings-avatar-col">
+            <div>
+              <strong class="settings-avatar-title" data-i18n="avatar_photo_title">Analyst Photo</strong>
+              <p class="auth-subtitle settings-avatar-sub" data-i18n="avatar_photo_sub">PNG, JPEG, or WebP up to 10 MB. SVG and script elements strictly rejected.</p>
+            </div>
+            <div class="settings-avatar-actions">
+              <input type="file" id="settings-avatar-file-input" accept="image/png,image/jpeg,image/webp" class="u-hidden">
+              <button type="button" class="btn-primary btn-compact" id="settings-avatar-upload-btn" data-i18n="avatar_upload_btn">Upload New Photo</button>
+              <button type="button" class="btn-secondary btn-compact-danger" id="settings-avatar-remove-btn" data-i18n="avatar_remove_btn">Remove Photo</button>
+            </div>
+            <div class="settings-preset-row">
+              <span class="settings-preset-label" data-i18n="avatar_preset_label">Color Presets:</span>
+              <button type="button" class="pro-preset-chip pro-preset-cyan" id="settings-preset-cyan" title="Cyan Shield"></button>
+              <button type="button" class="pro-preset-chip pro-preset-indigo" id="settings-preset-indigo" title="Indigo Guard"></button>
+              <button type="button" class="pro-preset-chip pro-preset-emerald" id="settings-preset-emerald" title="Emerald Sentinel"></button>
+              <button type="button" class="pro-preset-chip pro-preset-amber" id="settings-preset-amber" title="Amber Watcher"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Credentials & Editable Information -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="profile_credentials_title">Profile &amp; Credentials</h2>
+            <p class="settings-card-desc" data-i18n="profile_credentials_desc">Your verified identity and workspace configuration</p>
+          </div>
+        </div>
+        <form id="settings-profile-form" class="settings-form-col">
+          <div class="data-table-container">
+            <table class="data-table">
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="label_email">Email Address</th>
+                  <td>
+                    <span id="user-email">Loading...</span>
+                    <span id="settings-email-verified-badge" class="badge badge-success badge-spaced">Verified</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="label_role">Assigned Role</th>
+                  <td><span id="user-role" class="badge badge-muted">USER</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="label_providers">Connected Identity Providers</th>
+                  <td id="connected-accounts-list">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Hidden span to satisfy legacy test assertions if any -->
+          <span id="user-name" class="u-hidden"></span>
+
+          <div class="settings-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="settings-profile-name" data-i18n="label_full_name">Full Name</label>
+              <input class="form-input" id="settings-profile-name" type="text" placeholder="Sarah Connor" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settings-profile-username" data-i18n="label_username">Username Handle (@)</label>
+              <input class="form-input" id="settings-profile-username" type="text" placeholder="sconnor" pattern="^[a-zA-Z0-9_.-]{3,30}$">
+            </div>
+          </div>
+
+          <div class="settings-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="settings-profile-role" data-i18n="label_role_title">Role Title</label>
+              <input class="form-input" id="settings-profile-role" type="text" placeholder="e.g. Lead SecOps Analyst">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settings-profile-org" data-i18n="label_organization">Organization / Team</label>
+              <input class="form-input" id="settings-profile-org" type="text" placeholder="PromptGuard Security Labs">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="settings-profile-timezone" data-i18n="label_timezone">Timezone</label>
+            <select class="form-input" id="settings-profile-timezone">
+              <option value="Asia/Dhaka">Asia/Dhaka (UTC+6)</option>
+              <option value="UTC">UTC (Universal Coordinated Time)</option>
+              <option value="America/New_York">America/New_York (UTC-5)</option>
+              <option value="America/Chicago">America/Chicago (UTC-6)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (UTC-8)</option>
+              <option value="Europe/London">Europe/London (UTC+0)</option>
+              <option value="Europe/Berlin">Europe/Berlin (UTC+1)</option>
+              <option value="Asia/Singapore">Asia/Singapore (UTC+8)</option>
+              <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="settings-profile-bio" data-i18n="label_bio">Bio &amp; Security Analyst Notes</label>
+            <textarea class="form-input" id="settings-profile-bio" rows="2" placeholder="Brief analyst bio..."></textarea>
+          </div>
+
+          <div class="settings-actions-split">
+            <span id="settings-profile-save-status" class="settings-save-status"></span>
+            <button type="submit" class="btn-primary btn-save-aligned" id="settings-profile-save-btn" data-i18n="btn_save_profile">Save Profile Changes</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Connected Sign-In Methods -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="connected_methods_title">Connected Sign-In Methods</h2>
+            <p class="settings-card-desc" data-i18n="connected_methods_desc">Manage credentials and federated identities linked to this profile</p>
+          </div>
+        </div>
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Method / Identity</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Email &amp; Password</strong></td>
+                <td><span id="connected-password-status" class="badge badge-success">Configured</span></td>
+                <td>Direct sign-in using your verified corporate email</td>
+              </tr>
+              <tr>
+                <td><strong>Google Workspace SSO</strong></td>
+                <td><span id="connected-google-status" class="badge badge-muted">Not Connected</span></td>
+                <td>Federated single sign-on with Google Workspace</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab 2: Appearance & Preferences ─────────────────────────────────── -->
+    <div class="settings-tab-panel hidden" id="panel-tab-appearance">
+      <!-- Theme Selection -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="theme_style_title">Theme &amp; Visual Style</h2>
+            <p class="settings-card-desc" data-i18n="theme_style_desc">Choose your preferred workspace aesthetic and contrast profile</p>
+          </div>
+        </div>
+        <div class="theme-cards-grid">
+          <div class="theme-card active" id="theme-card-obsidian" data-theme="dark">
+            <div class="theme-card-preview preview-obsidian" aria-hidden="true">
+              <div class="mock-ui mock-dark">
+                <div class="mock-bar"></div>
+                <div class="mock-body">
+                  <div class="mock-side"></div>
+                  <div class="mock-main">
+                    <div class="mock-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="theme-card-label" data-i18n="theme_obsidian_title">Obsidian Dark</span>
+            <span class="theme-card-desc" data-i18n="theme_obsidian_desc">Deep carbon workspace optimized for low-light security operations</span>
+          </div>
+          <div class="theme-card" id="theme-card-platinum" data-theme="light">
+            <div class="theme-card-preview preview-platinum" aria-hidden="true">
+              <div class="mock-ui mock-light">
+                <div class="mock-bar"></div>
+                <div class="mock-body">
+                  <div class="mock-side"></div>
+                  <div class="mock-main">
+                    <div class="mock-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="theme-card-label" data-i18n="theme_platinum_title">Platinum Light</span>
+            <span class="theme-card-desc" data-i18n="theme_platinum_desc">High-contrast daylight theme for documentation and review</span>
+          </div>
+          <div class="theme-card" id="theme-card-system" data-theme="system">
+            <div class="theme-card-preview preview-system" aria-hidden="true">
+              <div class="mock-ui mock-split">
+                <div class="mock-bar"></div>
+                <div class="mock-body">
+                  <div class="mock-side"></div>
+                  <div class="mock-main">
+                    <div class="mock-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="theme-card-label" data-i18n="theme_system_title">System Automatic</span>
+            <span class="theme-card-desc" data-i18n="theme_system_desc">Synchronize dynamically with your operating system preferences</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language & Localization -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="lang_locale_title">Language &amp; Localization</h2>
+            <p class="settings-card-desc" data-i18n="lang_locale_desc">Select your interface language for prompts, alerts, and reports</p>
+          </div>
+        </div>
+        <div class="settings-lang-grid" id="settings-lang-grid">
+          <button type="button" class="settings-lang-card active" id="settings-lang-card-en" data-lang="en">
+            <span class="settings-lang-card-icon" aria-hidden="true">🌐</span>
+            <div class="settings-lang-card-info">
+              <span class="settings-lang-card-title" data-i18n="lang_en_card">English (EN) &mdash; Default International</span>
+              <span class="settings-lang-card-sub">International cybersecurity terminology &amp; English locale</span>
+            </div>
+            <span class="settings-lang-card-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="settings-lang-card" id="settings-lang-card-bn" data-lang="bn">
+            <span class="settings-lang-card-icon" aria-hidden="true">🇧🇩</span>
+            <div class="settings-lang-card-info">
+              <span class="settings-lang-card-title" data-i18n="lang_bn_card">বাংলা (BN) &mdash; বাংলা ইন্টারফেস</span>
+              <span class="settings-lang-card-sub">সম্পূর্ণ বাংলা ইন্টারফেস ও নিরাপত্তা পরিভাষা</span>
+            </div>
+            <span class="settings-lang-card-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <!-- Hidden button aliases for backwards-compatibility -->
+        <button type="button" class="u-hidden" id="settings-lang-en-btn" aria-hidden="true"></button>
+        <button type="button" class="u-hidden" id="settings-lang-bn-btn" aria-hidden="true"></button>
+      </div>
+
+      <!-- Workspace Experience (Pro Controls) -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="workspace_exp_title">Workspace Experience (Pro Controls)</h2>
+            <p class="settings-card-desc" data-i18n="workspace_exp_desc">Interface density, default landing view, and accessibility preferences</p>
+          </div>
+        </div>
+        <div class="settings-form-col">
+          <div class="settings-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="settings-density-select" data-i18n="density_label">Interface Density</label>
+              <select class="form-input" id="settings-density-select">
+                <option value="comfortable" data-i18n="density_comfortable">Comfortable (Default)</option>
+                <option value="compact" data-i18n="density_compact">Compact SOC (High Information Density)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settings-landing-select" data-i18n="landing_label">Default Landing View</label>
+              <select class="form-input" id="settings-landing-select">
+                <option value="overview" data-i18n="landing_overview">Overview</option>
+                <option value="detection" data-i18n="landing_detection">Detection Center</option>
+                <option value="soc" data-i18n="landing_soc">SOC Monitoring</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-checkbox-label" for="settings-a11y-toggle">
+              <input type="checkbox" id="settings-a11y-toggle">
+              <span data-i18n="a11y_motion_label">Reduced Motion / High Contrast Mode</span>
+            </label>
+          </div>
+          <div class="settings-actions-split">
+            <span id="settings-appearance-save-status" class="settings-save-status"></span>
+            <button type="button" class="btn-primary btn-save-aligned" id="settings-appearance-save-btn" data-i18n="btn_save">Save Preferences</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab 3: Security & 2FA ───────────────────────────────────────────── -->
+    <div class="settings-tab-panel hidden" id="panel-tab-security">
+      <!-- Password & Sign-In Security -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" id="settings-pwd-card-title" data-i18n="pwd_security_title">Password &amp; Sign-In Security</h2>
+            <p class="settings-card-desc" data-i18n="pwd_security_desc">Update your master password or set one for OAuth sign-in</p>
+          </div>
+        </div>
+        <div id="settings-pwd-oauth-notice" class="alert alert-info u-hidden">
+          You currently sign in via Google OAuth. You can set an account password here to enable direct email &amp; password sign-in.
+        </div>
+        <form id="settings-password-form" class="settings-form-col">
+          <div class="form-group" id="settings-pwd-current-group">
+            <label class="form-label" for="settings-pwd-current" data-i18n="label_current_pwd">Current Password</label>
+            <div class="password-input-wrap">
+              <input class="form-input" id="settings-pwd-current" type="password" placeholder="••••••••••••" autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" aria-label="Show password" data-target="settings-pwd-current"></button>
+            </div>
+          </div>
+
+          <div class="settings-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="settings-pwd-new" data-i18n="label_new_pwd">New Password</label>
+              <div class="password-input-wrap">
+                <input class="form-input" id="settings-pwd-new" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" required minlength="8">
+                <button type="button" class="password-toggle-btn" aria-label="Show password" data-target="settings-pwd-new"></button>
+              </div>
+              <div class="password-strength-bar"><div id="settings-pwd-meter" class="password-strength-fill"></div></div>
+              <span id="settings-pwd-strength-text" class="auth-hint">Enter new password</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="settings-pwd-confirm" data-i18n="label_confirm_pwd">Confirm New Password</label>
+              <div class="password-input-wrap">
+                <input class="form-input" id="settings-pwd-confirm" type="password" placeholder="Re-enter new password" autocomplete="new-password" required minlength="8">
+                <button type="button" class="password-toggle-btn" aria-label="Show password" data-target="settings-pwd-confirm"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-actions-split">
+            <span id="settings-pwd-save-status" class="settings-save-status"></span>
+            <button type="submit" class="btn-primary btn-save-aligned" id="settings-password-submit-btn" data-i18n="btn_update_pwd">Update Password</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Two-Factor Authentication -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="settings_2fa_title">Two-Factor Authentication (2FA)</h2>
+            <p class="settings-card-desc" data-i18n="settings_2fa_desc">Protect your account against credential theft with TOTP (RFC 6238)</p>
+          </div>
+          <span id="tfa-status-badge" class="badge badge-muted">Checking...</span>
+        </div>
+        <p class="auth-subtitle form-group">
+          Require a time-based 6-digit one-time code from an authenticator app (such as Google Authenticator, Authy, or 1Password) each time you sign in.
+        </p>
+        <button id="tfa-toggle-btn" class="btn-primary" type="button" data-i18n="settings_2fa_enable_btn">Manage 2FA</button>
+      </div>
+
+      <!-- Active Sessions -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="settings_sessions_title">Active Sessions</h2>
+            <p class="settings-card-desc" data-i18n="settings_sessions_sub">Devices and locations currently signed in to your account</p>
+          </div>
+          <button id="logout-all-btn" class="btn-danger" type="button" data-i18n="settings_revoke_all_btn">Sign Out All Other Devices</button>
+        </div>
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Device / Client</th>
+                <th>IP Address</th>
+                <th>Signed In</th>
+                <th>Last Active</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-tbody">
+              <tr>
+                <td colspan="5" class="text-center">Loading active sessions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Personal Security Activity Log -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="activity_log_title">Personal Security Activity Log</h2>
+            <p class="settings-card-desc" data-i18n="activity_log_desc">Live audit trail of your last 20 account security events</p>
+          </div>
+          <button type="button" class="btn-secondary btn-compact" id="export-security-log-btn" data-i18n="btn_export_log">Export Security Log (JSON)</button>
+        </div>
+        <div class="data-table-container">
+          <table class="data-table" id="settings-activity-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Event Type</th>
+                <th>Status</th>
+                <th>IP Address</th>
+                <th>User Agent / Client</th>
+              </tr>
+            </thead>
+            <tbody id="settings-activity-tbody">
+              <tr>
+                <td colspan="5" class="text-center">Loading security activity...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab 4: AI Guardrails & Alerts ───────────────────────────────────── -->
+    <div class="settings-tab-panel hidden" id="panel-tab-guardrails">
+      <!-- Enforcement Policy Mode -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="enforcement_mode_title">Default Policy Enforcement Mode</h2>
+            <p class="settings-card-desc" data-i18n="guardrails_desc">Configure automated prompt sanitization, enforcement thresholds, and security alerts</p>
+          </div>
+        </div>
+        <div class="settings-policy-grid">
+          <label class="settings-policy-card" for="policy-mode-monitor">
+            <div class="settings-policy-card-top">
+              <input type="radio" id="policy-mode-monitor" name="policy_mode" value="monitor">
+              <strong data-i18n="mode_monitor_title">Monitor / Warn</strong>
+            </div>
+            <p class="settings-policy-card-desc" data-i18n="mode_monitor_desc">Flag suspicious injections in telemetry without blocking prompt execution</p>
+          </label>
+
+          <label class="settings-policy-card active" for="policy-mode-sanitize">
+            <div class="settings-policy-card-top">
+              <input type="radio" id="policy-mode-sanitize" name="policy_mode" value="sanitize" checked>
+              <strong data-i18n="mode_sanitize_title">Auto-Sanitize</strong>
+            </div>
+            <p class="settings-policy-card-desc" data-i18n="mode_sanitize_desc">Strip instruction overrides and masking tokens before passing to LLM</p>
+          </label>
+
+          <label class="settings-policy-card" for="policy-mode-strict">
+            <div class="settings-policy-card-top">
+              <input type="radio" id="policy-mode-strict" name="policy_mode" value="strict">
+              <strong data-i18n="mode_strict_title">Strict Block</strong>
+            </div>
+            <p class="settings-policy-card-desc" data-i18n="mode_strict_desc">Immediately reject any prompt exceeding high risk score (0.50)</p>
+          </label>
+        </div>
+      </div>
+
+      <!-- Real-Time Threat Notifications -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="notifications_title">Real-Time Threat Notifications</h2>
+            <p class="settings-card-desc">Select which alerts trigger browser toasts and security notifications</p>
+          </div>
+        </div>
+        <div class="settings-switch-group">
+          <div class="settings-switch-row">
+            <div>
+              <strong data-i18n="notif_toast">Critical Threat Browser Toasts</strong>
+              <p class="auth-subtitle">Display high-contrast visual HUD toasts when injections exceed risk score 0.50</p>
+            </div>
+            <label class="switch-toggle" for="notify-threat-toasts">
+              <input type="checkbox" id="notify-threat-toasts" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-switch-row">
+            <div>
+              <strong data-i18n="notif_device">New Device Sign-In Security Alerts</strong>
+              <p class="auth-subtitle">Alert your session when a new browser or IP signs in to your account</p>
+            </div>
+            <label class="switch-toggle" for="notify-new-device">
+              <input type="checkbox" id="notify-new-device" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-switch-row">
+            <div>
+              <strong data-i18n="notif_rate_limit">API Rate-Limit Warnings</strong>
+              <p class="auth-subtitle">Notify when developer API key traffic approaches 80% quota threshold</p>
+            </div>
+            <label class="switch-toggle" for="notify-rate-limit">
+              <input type="checkbox" id="notify-rate-limit" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-switch-row">
+            <div>
+              <strong data-i18n="notif_digest">Weekly Security Posture Digest</strong>
+              <p class="auth-subtitle">Summarize threat heuristics, scan volume, and block counts</p>
+            </div>
+            <label class="switch-toggle" for="notify-weekly-digest">
+              <input type="checkbox" id="notify-weekly-digest">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry Retention & Developer Links -->
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="retention_title">Telemetry &amp; Audit Retention Policy</h2>
+            <p class="settings-card-desc">Configure retention lifecycle for prompt inspection logs</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <select class="form-input" id="settings-retention-select">
+            <option value="7d" data-i18n="retention_7d">7 Days (Recommended for SOC)</option>
+            <option value="30d" data-i18n="retention_30d">30 Days</option>
+            <option value="90d" data-i18n="retention_90d">90 Days (Enterprise Compliance)</option>
+            <option value="persistent" data-i18n="retention_persistent">Local Persistent (Until Cleared)</option>
+          </select>
+        </div>
+        <div class="settings-guardrails-links">
+          <a href="/dashboard/developer" class="pg-nav-link">&rarr; Configure Developer API Keys</a>
+          <a href="/dashboard/developer" class="pg-nav-link">&rarr; Deploy Chrome Extension (MV3)</a>
+        </div>
+        <div class="settings-actions-split">
+          <span id="settings-guardrails-save-status" class="settings-save-status"></span>
+          <button type="button" class="btn-primary btn-save-aligned" id="settings-guardrails-save-btn" data-i18n="btn_save_guardrails">Save Guardrail Preferences</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tab 5: Data & Privacy (GDPR Controls) ───────────────────────────── -->
+    <div class="settings-tab-panel hidden" id="panel-tab-privacy">
+      <div class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2 class="settings-card-title" data-i18n="settings_privacy_title">Data &amp; Privacy (GDPR Compliance)</h2>
+            <p class="settings-card-desc" data-i18n="settings_privacy_desc">Download complete account data or exercise the right to erasure</p>
+          </div>
+        </div>
+        <div class="form-row-space">
+          <div>
+            <strong data-i18n="export_account_title">Download Full Account Data (JSON)</strong>
+            <p class="auth-subtitle" data-i18n="export_account_desc">Download your profile record, API keys count, and workspace configuration.</p>
+          </div>
+          <button id="export-data-btn" class="btn-secondary" type="button" data-i18n="settings_export_btn">Export Account Data</button>
+        </div>
+        <div class="divider"></div>
+        <div class="form-row-space">
+          <div>
+            <strong data-i18n="export_log_title">Download Personal Security Log (JSON)</strong>
+            <p class="auth-subtitle" data-i18n="export_log_desc">Download your complete immutable authentication and security audit trail.</p>
+          </div>
+          <button id="export-log-btn" class="btn-secondary" type="button" data-i18n="btn_export_log">Export Security Log</button>
+        </div>
+        <div class="divider"></div>
+        <div class="form-row-space">
+          <div>
+            <strong class="text-danger" data-i18n="settings_delete_title">Delete Account</strong>
+            <p class="auth-subtitle" data-i18n="danger_zone_desc">Permanently delete your profile, credentials, and all associated sessions.</p>
+          </div>
+          <button id="delete-account-btn" class="btn-danger" type="button" data-i18n="settings_delete_btn">Delete Account</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 2FA Setup Modal -->
+  <div id="tfa-setup-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Enable Two-Factor Authentication</h3>
+        <button class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Step 1: Scan QR & Verify -->
+      <div id="tfa-setup-step1">
+        <p class="auth-subtitle form-group">Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.):</p>
+        <div class="qr-container">
+          <img id="tfa-qr-code" class="qr-image" alt="TOTP QR Code">
+          <div class="auth-subtitle form-group">Or enter secret key manually:</div>
+          <div id="tfa-secret-key" class="secret-key-display"></div>
+        </div>
+        <form id="tfa-verify-form">
+          <div class="form-group">
+            <label class="form-label" for="tfa-verify-code">Enter 6-digit Authenticator Code</label>
+            <input class="form-input" id="tfa-verify-code" type="text" placeholder="123456" inputmode="numeric" required maxlength="6" autocomplete="one-time-code">
+          </div>
+          <div class="modal-actions">
+            <button class="btn-secondary modal-cancel" type="button" data-i18n="btn_cancel">Cancel</button>
+            <button class="btn-primary" type="submit">Verify &amp; Enable</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: Backup Recovery Codes -->
+      <div id="tfa-setup-step2" class="hidden">
+        <div class="alert alert-success show">Two-Factor Authentication is now enabled!</div>
+        <p class="auth-subtitle form-group">
+          <strong>Important:</strong> Save these backup recovery codes in a secure password manager. Each code can be used once if you lose access to your authenticator app.
+        </p>
+        <div id="recovery-codes-grid" class="recovery-codes-grid"></div>
+        <div class="modal-actions">
+          <button id="tfa-done-btn" class="btn-primary" type="button">I Have Saved My Codes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Disable Modal -->
+  <div id="tfa-disable-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Disable Two-Factor Authentication</h3>
+        <button class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="auth-subtitle form-group">Are you sure you want to disable two-factor authentication? Your account will only be protected by your password.</p>
+      <form id="tfa-disable-form">
+        <div class="form-group">
+          <label class="form-label" for="tfa-disable-password">Confirm Password</label>
+          <div class="password-input-wrap">
+            <input class="form-input" id="tfa-disable-password" type="password" placeholder="••••••••••••" autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" aria-label="Show password" data-target="tfa-disable-password"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary modal-cancel" type="button" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn-danger" type="submit" data-i18n="settings_2fa_disable_btn">Disable 2FA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Account Modal -->
+  <div id="delete-account-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Account Deletion</h3>
+        <button class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="alert alert-error show">Warning: This action is permanent and cannot be undone.</div>
+      <p class="auth-subtitle form-group">Please enter your password to confirm permanent deletion of your account and sessions:</p>
+      <form id="delete-account-form">
+        <div class="form-group">
+          <label class="form-label" for="delete-account-password">Password</label>
+          <div class="password-input-wrap">
+            <input class="form-input" id="delete-account-password" type="password" placeholder="••••••••••••" autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" aria-label="Show password" data-target="delete-account-password"></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary modal-cancel" type="button" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn-danger" type="submit" data-i18n="btn_delete">Permanently Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/common/i18n.js"></script>
+  <script src="/static/common/toast.js"></script>
+  <script src="/static/common/nav.js"></script>
+  <script src="/static/auth/settings.js"></script>
+</body>
+</html>

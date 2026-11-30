@@ -1,0 +1,43 @@
+name: PromptGuard-AI CI Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    name: Build, Lint & Verify
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile python source files
+        run: |
+          python -m compileall backend/ tests/
+
+      - name: Verify 5 Protected Cryptographic Governance Hashes
+        run: |
+          python -c "from backend.model_approval import get_model_governance_vault_data; data = get_model_governance_vault_data(); assert data['all_hashes_intact'], 'Model governance hash mismatch: ' + str(data['vault_hashes']); print('All 5 cryptographic baseline hashes 100% verified.')"
+
+      - name: Run complete unit and integration test suite
+        run: |
+          python -m unittest discover tests
+

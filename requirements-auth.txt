@@ -1,0 +1,7 @@
+# PromptGuard-AI - Phase 2 Authentication & Security Dependencies
+# Installed additively without upgrading existing packages. Compatible with Python 3.11 - 3.14 on Windows and Linux.
+
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+pyotp==2.12.1
+qrcode==8.2

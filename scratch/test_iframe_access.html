@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="result">WAITING</div>
+  <iframe id="frame" src="https://example.com" style="display:none;"></iframe>
+  <script>
+    const f = document.getElementById("frame");
+    f.onload = function() {
+      try {
+        const title = f.contentDocument.title;
+        document.getElementById("result").textContent = "SUCCESS: " + title;
+      } catch (e) {
+        document.getElementById("result").textContent = "FAILED: " + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: promptguard-ai
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: PROMPTGUARD_ENV
+        value: production
+      - key: PROMPTGUARD_TRUST_PROXY
+        value: "true"
+      - key: PROMPTGUARD_DB_PATH
+        value: /app/data/telemetry.db
+      - key: PROMPTGUARD_JWT_SECRET
+        generateValue: true
+      - key: PROMPTGUARD_API_KEY_SALT
+        generateValue: true

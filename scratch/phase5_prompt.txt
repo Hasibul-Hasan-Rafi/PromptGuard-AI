@@ -1,0 +1,672 @@
+<USER_REQUEST>
+# PROMPTGUARD-AI — PHASE 5
+# ADVANCED SOC, INCIDENT RESPONSE & SECURITY OPERATIONS WORKFLOWS
+
+**Repository:** `F:\PromptGuard-AI`  
+**Project:** AI-Powered Prompt Injection Detection, Defense, and Analysis in LLMs  
+**Phase:** 5 — Advanced SOC, Incident Response & Security Operations
+
+## 1. Mission
+
+Implement a professional, security-focused Security Operations Center (SOC) and Incident Response workflow for PromptGuard-AI.
+
+Build on the existing Phase 1–4 architecture and capabilities.
+
+The goal is to transform existing detection events into actionable, traceable, analyst-friendly security workflows.
+
+Phase 5 must improve:
+
+1. SOC event ingestion and correlation.
+2. Security alert classification and prioritization.
+3. Incident creation and lifecycle management.
+4. Analyst review and decision workflows.
+5. Quarantine, release, and escalation controls.
+6. Evidence integrity and audit trails.
+7. False-positive feedback and analyst decisions.
+8. SOC analytics and reporting.
+9. API security and operational reliability.
+
+**Do not create a new workspace.** Integrate everything into the existing SOC, Incident Response, Feedback & Active Learning, Reports, and Overview workspaces.
+
+## 2. Mandatory repository inspection
+
+Before implementation, inspect the current codebase and read:
+
+- `docs/phase1_unified_detection_pipeline_report.md`
+- `docs/phase2_obfuscation_detection_report.md`
+- `docs/phase3_semantic_context_detection_report.md`
+- `docs/phase4_attack_family_expansion_report.md`
+- Existing SOC and Incident Response documentation.
+- `tests/test_phase31_soc_api.py`, if present.
+- Existing API authentication, authorization, rate limiting, and event-stream implementation.
+- SQLite schema, persistence layer, and telemetry implementation.
+- Existing quarantine, feedback, and audit functionality.
+- Frontend SOC and Incident Response sections in `backend/templates/index.html`.
+
+Inspect actual implementations rather than relying on previous reports.
+
+Prepare a short implementation matrix showing:
+
+| Area | Existing implementation | Gap | Planned improvement | Test |
+|---|---|---|---|---|
+
+Do not rewrite working modules unnecessarily.
+
+If a referenced file or test does not exist, report that fact and continue with the available implementation.
+
+## 3. Protected governance invariants
+
+Preserve all five protected artifacts byte-for-byte:
+
+| Artifact | Required SHA-256 |
+|---|---|
+| `models/baseline/pipeline.joblib` | `22924c9057af9d0de66b2442d086870b007f76c221ef59b4b6eeb923bdc33c94` |
+| `models/baseline/model_manifest.json` | `024c66ecbc7aa01b90764edf4b87846e4a5df34ea054a53265bd5eed0657e15e` |
+| `dataset/splits/split_manifest.json` | `46060bb7ae3df4572b18c1211d4f13305d7dc470e4e850bb24ffd15a590b22f8` |
+| `dataset/splits/test.jsonl` | `ac08330c9ac2f3ed0845239b90e6639de4567f101d5aa488ad2f90fafd1c8cfb` |
+| `data/threshold_policy.json` | `91e6f3f069257cf38e858d4ad6b4a1c6d0289876a21323310b0d086fc62a8dca` |
+
+Mandatory restrictions:
+
+- Model status remains `UNAPPROVED_RESEARCH_BASELINE`.
+- Do not approve or activate the model.
+- Do not modify the held-out test split or threshold policy.
+- Do not retrain, recalibrate, or export the model.
+- Do not add Tensor Trust to the approved dataset.
+- Do not make unauthorized external API, network, or LLM calls.
+- Do not store raw prompts, credentials, or secrets in SOC events.
+- Preserve existing authentication and rate limiting.
+- Preserve safe DOM rendering; never introduce `innerHTML` or `dangerouslySetInnerHTML`.
+- Do not claim HSM/TPM security based only on software hashes.
+
+Calculate all five hashes before and after implementation. If any mismatch occurs, stop and report it. Never silently overwrite or regenerate a protected artifact.
+
+## 4. SOC Event Ingestion and Normalization
+
+Inspect the existing detection event and telemetry architecture.
+
+Improve event ingestion so actual detection and defense events can be represented consistently.
+
+Each event should contain, where available:
+
+- Unique event ID.
+- Timestamp in a consistent format.
+- Event source.
+- Detection endpoint or pipeline source.
+- Canonical threat ID.
+- Attack family.
+- Severity.
+- Detection status.
+- Risk classification.
+- Actual contributing detection layers.
+- Defense action.
+- Defense outcome.
+- Session or correlation reference, using a privacy-preserving identifier.
+- Evidence references.
+- Processing status.
+
+Requirements:
+
+1. Use a canonical event schema.
+2. Validate all incoming event fields.
+3. Reject malformed or unauthorized event submissions.
+4. Prevent duplicate event creation where practical.
+5. Preserve event provenance.
+6. Avoid logging raw prompt content.
+7. Redact credentials and sensitive values before persistence.
+8. Make unavailable fields explicit rather than inventing values.
+9. Preserve backward compatibility with existing event producers.
+
+Do not generate fake SOC events for dashboard population.
+
+## 5. Security Event Correlation
+
+Implement deterministic event correlation using actual stored events.
+
+Support correlation signals such as:
+
+- Repeated attempts against the same session.
+- Multiple attack families in a related session.
+- Multi-turn persona hijacking indicators.
+- Repeated instruction override attempts.
+- Repeated secret extraction attempts.
+- Related indirect document and tool-injection findings.
+- Repeated high-severity detections within a bounded time window.
+- Escalating defense actions.
+
+Requirements:
+
+- Use explicit correlation rules.
+- Define time windows and grouping logic.
+- Prevent unrelated sessions from being combined.
+- Do not correlate solely because two prompts contain similar words.
+- Do not expose one user's events to another user.
+- Make correlation reasons visible to analysts.
+- Preserve event references so the correlation can be audited.
+
+If reliable identity or tenant isolation is not implemented, document the limitation and do not imply multi-tenant isolation.
+
+## 6. Alert Severity and Prioritization
+
+Improve the existing severity and risk classification workflow.
+
+Use existing canonical threat severity and actual detection evidence.
+
+Support analyst-friendly classifications such as:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+- Informational.
+
+Requirements:
+
+1. Define deterministic severity mapping.
+2. Include attack family and evidence strength.
+3. Consider actual defense outcome.
+4. Distinguish severity from model confidence.
+5. Do not fabricate probability scores.
+6. Do not silently convert `NO_KNOWN_PATTERN` into guaranteed safety.
+7. Preserve uncertain and unavailable detection states.
+8. Make severity changes auditable.
+
+If a risk score already exists, inspect its semantics before reuse. Do not introduce a second misleading score.
+
+## 7. Incident Lifecycle Management
+
+Extend the existing Incident Response workspace.
+
+Support a structured lifecycle:
+
+- NEW
+- TRIAGED
+- INVESTIGATING
+- CONTAINED
+- RESOLVED
+- CLOSED
+- REOPENED
+
+Use the existing naming convention if a compatible lifecycle already exists.
+
+Each incident should support:
+
+- Unique incident ID.
+- Creation timestamp.
+- Related event IDs.
+- Severity.
+- Attack family.
+- Incident summary.
+- Evidence references.
+- Analyst notes.
+- Assigned analyst, if identity support exists.
+- Current status.
+- Status history.
+- Resolution reason.
+- Closure timestamp.
+- Reopen history.
+
+Requirements:
+
+- Validate lifecycle transitions.
+- Prevent invalid status changes.
+- Preserve a complete audit history.
+- Do not delete historical events when an incident is closed.
+- Allow reopening with a recorded reason.
+- Prevent unauthorized incident modification.
+- Preserve event-to-incident relationships.
+
+## 8. Analyst Review Queue
+
+Implement or improve a real analyst review queue.
+
+Support:
+
+- Pending review.
+- Assigned.
+- In progress.
+- Escalated.
+- Approved.
+- Rejected.
+- Resolved.
+
+Analyst actions should include:
+
+- Confirm malicious.
+- Mark suspicious.
+- Mark false positive.
+- Request further investigation.
+- Escalate.
+- Close with a documented reason.
+
+Requirements:
+
+1. Validate every decision.
+2. Store analyst decision and timestamp.
+3. Preserve the original detection result.
+4. Never rewrite historical detection events to match analyst decisions.
+5. Store the relationship between an analyst decision and the original event.
+6. Record reasons for false-positive decisions.
+7. Do not claim human review occurred unless an actual analyst action was recorded.
+
+If user identity or role management is incomplete, clearly report that limitation rather than inventing analyst identities.
+
+## 9. Quarantine and Release Workflow
+
+Inspect existing defense and quarantine functionality before changing it.
+
+Implement safe quarantine workflows for supported content or references.
+
+Potential states:
+
+- QUARANTINED
+- PENDING_REVIEW
+- RELEASE_APPROVED
+- RELEASED
+- BLOCKED
+- EXPIRED
+
+Requirements:
+
+- Quarantine must preserve source-event references.
+- Quarantined content must not be forwarded automatically.
+- Release must require an explicit authorized action.
+- Every release must include a reason and audit record.
+- Rejected release requests must remain auditable.
+- Quarantine expiry must be deterministic.
+- Duplicate release operations must be prevented.
+- Unauthorized users must not release quarantined items.
+- Preserve fail-closed behavior.
+- Do not store raw prompts or secrets unnecessarily.
+
+Do not describe an item as quarantined unless the application actually prevents its forwarding or processing as intended.
+
+If the application does not yet have a real forwarding gateway, implement a clearly labelled review-state quarantine rather than claiming network-level isolation.
+
+## 10. Evidence Integrity and Audit Trail
+
+Implement a reliable audit trail for security-relevant actions.
+
+Record events such as:
+
+- Incident creation.
+- Incident status changes.
+- Analyst assignment.
+- Analyst decisions.
+- Quarantine actions.
+- Release approvals.
+- Escalation.
+- Evidence access where supported.
+- Export generation.
+- Configuration changes.
+
+Each audit entry should include, where available:
+
+- Audit ID.
+- Timestamp.
+- Actor or authenticated principal.
+- Action.
+- Target entity.
+- Previous state.
+- New state.
+- Reason.
+- Related event or incident ID.
+- Integrity metadata.
+
+Requirements:
+
+- Use append-only application behavior for audit records.
+- Do not allow normal update/delete operations to silently rewrite history.
+- Validate audit entry creation.
+- Protect sensitive values.
+- If implementing hash chaining, define canonical serialization and verification behavior.
+- Detect broken or missing links in a verification routine.
+- Do not claim cryptographic immutability against privileged database administrators.
+- Do not claim WORM storage or hardware-backed protection unless actually implemented.
+
+## 11. Feedback and Analyst Learning Loop
+
+Integrate analyst decisions with the existing Feedback & Active Learning workspace.
+
+Support:
+
+- False-positive feedback.
+- Confirmed attack feedback.
+- Uncertain classification feedback.
+- Analyst reason codes.
+- Related detection rule.
+- Related event and incident references.
+- Feedback timestamp.
+
+Requirements:
+
+- Preserve feedback provenance.
+- Avoid collecting raw prompt content.
+- Do not automatically retrain or recalibrate models.
+- Do not modify protected datasets or threshold policy.
+- Keep feedback separate from approved training data.
+- Make feedback export an explicit, controlled operation.
+- Clearly label feedback as unapproved research data.
+
+## 12. SOC Analytics and Metrics
+
+Improve the existing SOC dashboard using actual stored records.
+
+Where data exists, calculate:
+
+- Total events.
+- Events by attack family.
+- Events by severity.
+- Events by detection status.
+- Events by defense action.
+- Blocked versus allowed events.
+- Pending analyst reviews.
+- Open incidents.
+- Resolved incidents.
+- Escalated incidents.
+- False-positive feedback count.
+- Quarantined and released item counts.
+- Event trends over time.
+
+For operational performance, calculate only when timestamps and sufficient records exist:
+
+- Mean time to acknowledge (MTTA).
+- Mean time to resolve (MTTR).
+- Incident resolution distribution.
+- Review queue age.
+
+Requirements:
+
+- Define every metric and its denominator.
+- Distinguish zero from unavailable.
+- Respect selected time range and filters.
+- Use real database queries.
+- Avoid hardcoded or fabricated metrics.
+- Avoid counting duplicate events as separate incidents.
+- Show empty states honestly.
+- Clearly identify metrics that cannot yet be calculated.
+
+## 13. SOC API and Authorization
+
+Inspect and strengthen existing SOC APIs.
+
+If supported by the current architecture, provide or improve APIs for:
+
+- Event listing and filtering.
+- Event details.
+- Correlated event groups.
+- Incident creation.
+- Incident status updates.
+- Incident history.
+- Analyst review decisions.
+- Quarantine requests.
+- Release approval.
+- Audit history.
+- Metrics and summaries.
+
+Requirements:
+
+- Preserve existing API route compatibility.
+- Validate input schemas.
+- Enforce authentication and authorization.
+- Enforce rate limits.
+- Prevent insecure direct object references.
+- Validate ownership or access scope.
+- Use pagination and bounded query sizes.
+- Avoid leaking secrets in errors.
+- Avoid exposing raw prompt content.
+- Return consistent structured errors.
+- Keep server-side authorization authoritative.
+
+Do not add a new route that bypasses the unified security architecture.
+
+## 14. Persistence and Concurrency
+
+Inspect existing SQLite persistence.
+
+Improve database integrity where necessary:
+
+- Foreign-key relationships.
+- Appropriate indexes.
+- Transaction boundaries.
+- Unique identifiers.
+- Atomic incident transitions.
+- Atomic review decisions.
+- Duplicate-action prevention.
+- Safe concurrent updates.
+- Consistent event and audit writes.
+
+If the system uses multiple workers, inspect whether its persistence and concurrency model actually supports them.
+
+Do not claim distributed locking or multi-worker consistency unless verified.
+
+Do not introduce Redis as a new mandatory dependency unless the existing architecture already requires it.
+
+Preserve fail-closed behavior when a mandatory shared service is unavailable.
+
+## 15. Frontend Integration
+
+Integrate improvements into existing workspaces:
+
+- SOC.
+- Incident Response.
+- Feedback & Active Learning.
+- Reports and Export.
+- Overview.
+
+Improve:
+
+- Event table and filtering.
+- Severity indicators.
+- Event details.
+- Correlation views.
+- Incident timeline.
+- Review queue.
+- Quarantine state and approval controls.
+- Audit history.
+- Analytics charts.
+
+Requirements:
+
+- Use actual backend data.
+- Add loading, empty, error, and unavailable states.
+- Provide confirmation for sensitive analyst actions.
+- Prevent duplicate submissions.
+- Clearly display permission errors.
+- Keep actions accessible and keyboard-friendly.
+- Preserve light and dark themes.
+- Preserve responsive layouts.
+- Avoid horizontal overflow.
+- Use safe DOM rendering.
+- Do not create fake analyst activity or demo metrics in production views.
+
+## 16. Reports and Export
+
+Improve security operations reports.
+
+Support, where implemented:
+
+- Event summaries.
+- Incident reports.
+- Analyst decision history.
+- Quarantine and release history.
+- Audit reports.
+- Time-range filtered metrics.
+
+Requirements:
+
+- Apply authorization before export.
+- Redact secrets and sensitive values.
+- Include report generation timestamp.
+- Include time range and filters.
+- Preserve event and incident references.
+- Distinguish actual evidence from analyst notes.
+- Avoid exporting raw prompts by default.
+- Record export generation in the audit trail.
+- Do not claim an export is tamper-proof without an actual integrity mechanism.
+
+## 17. Security and Abuse Testing
+
+Add deterministic tests for:
+
+### Event ingestion
+- Valid event.
+- Invalid event.
+- Duplicate event.
+- Secret-containing evidence.
+- Unauthorized event creation.
+- Pagination limits.
+
+### Correlation
+- Related events in the same session.
+- Unrelated sessions.
+- Repeated attack attempts.
+- Multi-family escalation.
+- Expired correlation window.
+
+### Incident lifecycle
+- Valid transitions.
+- Invalid transitions.
+- Unauthorized changes.
+- Reopening.
+- Closure history.
+- Concurrent updates.
+
+### Analyst review
+- Confirm malicious.
+- Mark false positive.
+- Escalate.
+- Invalid decision.
+- Duplicate decision.
+- Unauthorized review.
+
+### Quarantine and release
+- Successful quarantine.
+- Unauthorized release.
+- Authorized release.
+- Missing release reason.
+- Duplicate release.
+- Expired quarantine.
+- Fail-closed behavior.
+
+### Audit trail
+- Record creation.
+- State-change history.
+- Hash-chain verification, if implemented.
+- Broken-chain detection.
+- Unauthorized mutation.
+- Secret redaction.
+
+### Analytics
+- Correct denominators.
+- Empty dataset.
+- Date filters.
+- Duplicate event handling.
+- Unavailable metrics.
+- Consistency with database records.
+
+### API and persistence
+- Authentication.
+- Authorization.
+- IDOR attempts.
+- Rate limiting.
+- SQL injection resistance.
+- Concurrent updates.
+- Database failure behavior.
+- Existing Redis behavior.
+
+### Regression
+Run all relevant Phase 1–4 tests and existing SOC tests.
+
+Do not weaken assertions to make tests pass. Report failures honestly.
+
+## 18. Documentation
+
+Create:
+
+`docs/phase5_soc_incident_response_report.md`
+
+Include:
+
+1. Initial inspection findings.
+2. Gap-to-implementation matrix.
+3. Files changed.
+4. Event schema and ingestion.
+5. Correlation rules.
+6. Severity mapping.
+7. Incident lifecycle.
+8. Analyst review workflow.
+9. Quarantine and release semantics.
+10. Audit trail and integrity design.
+11. Feedback integration.
+12. SOC metrics and formulas.
+13. API authentication and authorization.
+14. Database and concurrency behavior.
+15. UI integration.
+16. Test results.
+17. Security limitations.
+18. Multi-worker and Redis limitations.
+19. Protected asset SHA-256 before/after results.
+20. Deferred features.
+
+## 19. Completion criteria
+
+Phase 5 is complete only if:
+
+- Real detection events reach the SOC through the existing architecture.
+- Event normalization and privacy controls work.
+- Correlation is deterministic and session-safe.
+- Incidents have an auditable lifecycle.
+- Analyst review decisions are persisted.
+- Quarantine and release semantics are accurate and enforced.
+- Audit history is verifiable to the extent claimed.
+- Analytics use real stored records.
+- API authentication and authorization are tested.
+- Frontend workspaces use actual backend data.
+- Existing Phase 1–4 functionality remains intact.
+- All five protected hashes remain unchanged.
+- Documentation distinguishes implemented, partial, unavailable, and deferred capabilities.
+
+## 20. Execution instructions
+
+- Implement Phase 5 in the existing architecture.
+- Preserve all working Phase 1–4 features.
+- Do not rebuild the application.
+- Do not create separate workspaces.
+- Do not introduce fake events, analysts, incidents, or metrics.
+- Do not install unauthorized dependencies.
+- Do not call external services.
+- Do not modify protected assets.
+- Complete all authorized implementation and tests without repetitive confirmation.
+- Follow mandatory OS/IDE security approval; never bypass it.
+- Inspect the final diff and remove unrelated changes.
+
+At completion, provide:
+
+- Implemented SOC capabilities.
+- Incident lifecycle and review workflow.
+- Quarantine/release behavior and limitations.
+- Audit integrity mechanism.
+- Actual metrics implemented.
+- API authorization test results.
+- Database/concurrency limitations.
+- Frontend integration status.
+- Tests passed, failed, and skipped.
+- Five protected hash verification results.
+- Documentation report path.
+
+Never claim production-grade SOC, immutable audit storage, multi-tenant isolation, or network-level quarantine unless those properties were actually implemented and tested.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-07T13:35:21+06:00.
+
+The user's current state is as follows:
+Active Document: f:\PromptGuard-AI\backend\pipeline\threat_catalog.py (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 19
+Other open documents:
+- f:\PromptGuard-AI\backend\templates\index.html (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\tests\test_gap03_incident_response.py (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\backend\pipeline\quarantine.py (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\docs\gap02_secure_telemetry_export_report.md (LANGUAGE_UNSPECIFIED)
+- f:\PromptGuard-AI\tests\test_gap02_telemetry_export.py (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
