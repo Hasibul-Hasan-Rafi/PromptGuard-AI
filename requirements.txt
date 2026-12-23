@@ -7,6 +7,8 @@ scipy>=1.14.0,<2.0.0
 scikit-learn>=1.5.0,<2.0.0
 joblib>=1.4.0,<2.0.0
 
+-r requirements-auth.txt
+
 # Phase 31.x - Web Framework, ASGI Server, Redis Client & Testing Dependencies
 fastapi==0.162.0
 uvicorn==0.54.0
@@ -15,4 +17,5 @@ httpx==0.28.1
 starlette==1.10.0
 pydantic==2.14.1
 pypdf>=5.0.0
-
+python-multipart==0.0.37
+Pillow==13.0.0
