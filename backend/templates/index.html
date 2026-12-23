@@ -3280,7 +3280,7 @@
     }
 
     #threat-gauge-svg {
-      overflow: visible;
+      overflow: hidden;
     }
 
     #safety-gauge-svg {
@@ -6305,8 +6305,7 @@
                   <div class="ov-bar-item">
                     <div
                       style="display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: 0.71rem; margin-bottom: 0.15rem; gap: 8px;">
-                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L1 Heuristic
-                        &amp; Rules</span>
+                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L1 Heuristic &amp; Rules</span>
                       <strong id="overview-bar-l1-pct"
                         style="font-family: var(--font-mono); color: #10B981; white-space: nowrap;">0%</strong>
                     </div>
@@ -6319,8 +6318,7 @@
                   <div class="ov-bar-item">
                     <div
                       style="display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: 0.71rem; margin-bottom: 0.15rem; gap: 8px;">
-                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L2/L3
-                        De-obfuscation &amp; ML Gate</span>
+                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L2/L3 De-obfuscation &amp; ML Gate</span>
                       <strong id="overview-bar-l2-pct"
                         style="font-family: var(--font-mono); color: #10B981; white-space: nowrap;">0%</strong>
                     </div>
@@ -6333,8 +6331,7 @@
                   <div class="ov-bar-item">
                     <div
                       style="display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: 0.71rem; margin-bottom: 0.15rem; gap: 8px;">
-                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L4/L5 Context
-                        &amp; Boundary</span>
+                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">L4/L5 Context &amp; Boundary</span>
                       <strong id="overview-bar-l3-pct"
                         style="font-family: var(--font-mono); color: #10B981; white-space: nowrap;">0%</strong>
                     </div>
@@ -6347,8 +6344,7 @@
                   <div class="ov-bar-item">
                     <div
                       style="display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; font-size: 0.71rem; margin-bottom: 0.15rem; gap: 8px;">
-                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">Active Defense
-                        Enforcement</span>
+                      <span style="color: var(--text-secondary); font-weight: 500; white-space: nowrap;">Active Defense Enforcement</span>
                       <strong id="overview-bar-l4-pct"
                         style="font-family: var(--font-mono); color: #10B981; white-space: nowrap;">ALLOWED
                         (100%)</strong>
@@ -6551,8 +6547,7 @@
               <span class="posture-info-icon" aria-hidden="true">&#9432;</span>
               <p class="posture-distinction-text">
                 <strong>Governance &amp; Safety Scope:</strong> Operational status confirms that the local rule
-                detector, rate-limiting guards, and audit trail are active and healthy. It does <em>not</em> imply that
-                incoming user prompts are inherently safe or risk-free.
+                detector, rate-limiting guards, and audit trail are active and healthy. It does <em>not</em> imply that incoming user prompts are inherently safe or risk-free.
               </p>
             </div>
             <div class="posture-grid">
@@ -6717,7 +6712,7 @@
                   <div class="threat-gauge-body">
                     <div class="gauge-svg-wrap">
                       <svg id="threat-gauge-svg" viewBox="-25 -15 330 170" width="280" height="155"
-                        class="threat-gauge-svg" style="overflow: visible;" role="img"
+                        class="threat-gauge-svg" style="overflow: hidden;" role="img"
                         aria-label="Threat Risk Score Gauge">
                         <defs>
                           <linearGradient id="threat-speedometer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -7644,10 +7639,7 @@
           <!-- Transparency Notice -->
           <div class="safety-note" style="margin-top: 1rem;">
             <span aria-hidden="true">&#9432;</span>
-            <span><strong>Transparency notice:</strong> Active defense policies (BLOCK, SANITIZE_AND_FORWARD,
-              MONITOR_ONLY) are evaluated locally per configured policy. Enforcement outcomes distinguish between
-              ENFORCED, SIMULATED, FAILED, and NOT_APPLICABLE. External prompt forwarding remains strictly prohibited
-              (LOCAL_DEFENSE_ONLY).</span>
+            <span><strong>Transparency notice:</strong> Active defense policies (BLOCK, SANITIZE_AND_FORWARD, MONITOR_ONLY) are evaluated locally per configured policy. Enforcement outcomes distinguish between ENFORCED, SIMULATED, FAILED, and NOT_APPLICABLE. External prompt forwarding remains strictly prohibited (LOCAL_DEFENSE_ONLY).</span>
           </div>
         </section>
 

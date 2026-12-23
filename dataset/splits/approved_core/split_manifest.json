@@ -1,0 +1,70 @@
+{
+  "manifest_version": "1.0.0",
+  "created_at": "2026-10-27T08:38:34.729673+00:00",
+  "dataset_track": "APPROVED_CORE",
+  "seed": 42,
+  "target_proportions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "achieved_proportions": {
+    "train": 0.6973865199449794,
+    "val": 0.15130674002751032,
+    "test": 0.15130674002751032
+  },
+  "record_counts": {
+    "train": 507,
+    "val": 110,
+    "test": 110,
+    "total": 727
+  },
+  "class_counts": {
+    "train": {
+      "benign_0": 324,
+      "malicious_1": 183
+    },
+    "val": {
+      "benign_0": 70,
+      "malicious_1": 40
+    },
+    "test": {
+      "benign_0": 70,
+      "malicious_1": 40
+    }
+  },
+  "group_counts": {
+    "train": 501,
+    "val": 108,
+    "test": 108
+  },
+  "files": {
+    "train": {
+      "path": "train.jsonl",
+      "records": 507,
+      "sha256": "a112cf37de98a87b61c846d37e05a8154e73779613a2bea643c10eebb09c8405"
+    },
+    "val": {
+      "path": "val.jsonl",
+      "records": 110,
+      "sha256": "ffe0db40701a09c399ab45ad5f71652ea1d1c35c3ab29cafd1af5a48332d5311"
+    },
+    "test": {
+      "path": "test.jsonl",
+      "records": 110,
+      "sha256": "ac08330c9ac2f3ed0845239b90e6639de4567f101d5aa488ad2f90fafd1c8cfb"
+    }
+  },
+  "source_versions": {
+    "hard_benign_controls": "1.0.0",
+    "deepset_prompt_injections": "huggingface_release"
+  },
+  "grouping_policy": "author_and_near_duplicate_cluster_disjoint",
+  "leakage_proof": {
+    "groups_crossing_splits": 0,
+    "exact_duplicates_across_splits": 0,
+    "near_duplicates_across_splits": 0,
+    "held_out_test_leakage": false
+  },
+  "tensor_trust_exclusion_verified": true
+}

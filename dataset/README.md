@@ -26,10 +26,12 @@ payloads:
 | `processed/tensor_trust_candidates.jsonl` | 199,053,361 bytes | Ignored; not tracked |
 
 The root `.gitignore` excludes `/dataset/raw/`, `/dataset/processed/`,
-`/dataset/custom/`, and `/dataset/splits/`. Therefore these payloads are local
-working-copy files, not version-controlled project files; they are not
-available automatically in a repository clone. The inventory above describes
-the audited working copy and may differ in another environment.
+`/dataset/custom/`, and `/dataset/splits/` by default. The approved-core split
+manifest and held-out test split are exceptions: they are version controlled
+because CI and governance checks verify their exact SHA-256 digests. Other
+split files remain local-only and are not available automatically in a
+repository clone. The inventory above describes the audited working copy and
+may differ in another environment.
 
 Local presence, a matching checksum, or public availability does not establish
 provenance, privacy clearance, label correctness, training/evaluation approval,

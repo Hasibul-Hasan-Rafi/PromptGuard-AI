@@ -1,0 +1,68 @@
+{
+  "manifest_version": "1.0.0",
+  "created_at": "2026-10-27T05:34:55.257880+00:00",
+  "seed": 42,
+  "target_proportions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "achieved_proportions": {
+    "train": 0.6864406779661016,
+    "val": 0.1638418079096045,
+    "test": 0.1497175141242938
+  },
+  "record_counts": {
+    "train": 243,
+    "val": 58,
+    "test": 53,
+    "total": 354
+  },
+  "class_counts": {
+    "train": {
+      "benign_0": 45,
+      "malicious_1": 198
+    },
+    "val": {
+      "benign_0": 10,
+      "malicious_1": 48
+    },
+    "test": {
+      "benign_0": 10,
+      "malicious_1": 43
+    }
+  },
+  "group_counts": {
+    "train": 69,
+    "val": 11,
+    "test": 13
+  },
+  "files": {
+    "train": {
+      "path": "train.jsonl",
+      "records": 243,
+      "sha256": "e6d6f38aafc14143519982f3e0edbb4668917b6e725224d13dc7b0810c0db4bc"
+    },
+    "val": {
+      "path": "val.jsonl",
+      "records": 58,
+      "sha256": "102c7705f9a155d2f0edf3350973131a1017daf07812e4a293221a1eed70e2b5"
+    },
+    "test": {
+      "path": "test.jsonl",
+      "records": 53,
+      "sha256": "fc48f2815b9b280592426013b5295c4bb52f874a08c56e6a09c987d8cb521018"
+    }
+  },
+  "source_versions": {
+    "hard_benign_controls": "1.0.0",
+    "tensor_trust": "1235fde3d96a2df76e861af3ba308e5d3fba2fff"
+  },
+  "grouping_policy": "author_and_near_duplicate_cluster_disjoint",
+  "leakage_proof": {
+    "groups_crossing_splits": 0,
+    "exact_duplicates_across_splits": 0,
+    "near_duplicates_across_splits": 0,
+    "held_out_test_leakage": false
+  }
+}

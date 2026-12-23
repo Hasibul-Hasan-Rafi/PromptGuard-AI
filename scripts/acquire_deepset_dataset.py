@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 import statistics
 import sys
+from typing import Any
 import urllib.request
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

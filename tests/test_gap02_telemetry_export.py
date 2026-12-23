@@ -262,6 +262,13 @@ class TestGap02DatabaseExport(unittest.TestCase):
         with self.assertRaises(TelemetryStorageError):
             mem_db.export_events(limit=10)
 
+    def test_export_without_authoritative_db_raises_storage_error(self) -> None:
+        """EventStore reports missing authoritative storage without a NameError."""
+        store = EventStore(use_global_db=True, auto_hydrate=False)
+        with patch("backend.pipeline.telemetry_db.get_global_telemetry_db", return_value=None):
+            with self.assertRaises(TelemetryStorageError):
+                store.export_events()
+
 
 class TestGap02FastAPIExportEndpoints(unittest.TestCase):
     """Integration tests for GET /api/soc/export via FastAPI TestClient."""

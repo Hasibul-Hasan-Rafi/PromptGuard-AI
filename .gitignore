@@ -28,6 +28,8 @@ client_secret*.json
 /dataset/processed/
 /dataset/custom/
 /dataset/splits/
+!/dataset/splits/
+!/dataset/splits/**
 
 # Logs
 *.log

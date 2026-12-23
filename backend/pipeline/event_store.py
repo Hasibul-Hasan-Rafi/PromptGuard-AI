@@ -19,7 +19,7 @@ import threading
 from typing import Any
 import uuid
 
-from backend.pipeline.telemetry_db import _sanitize_string_value
+from backend.pipeline.telemetry_db import TelemetryStorageError, _sanitize_string_value
 
 MAX_STORED_EVENTS = 1000
 MAX_QUERY_LIMIT = 100
